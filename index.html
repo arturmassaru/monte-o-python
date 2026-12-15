@@ -1,0 +1,1048 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monte o Python</title>
+<meta name="claude:search" content="Jogo no estilo Duolingo para aprender Python montando caixas coloridas uma dentro da outra. Tem uma trilha Curso em Vídeo com uma lição por aula do curso de Python do Guanabara (primeiro monta com as peças, depois digita o código), uma trilha de 41 tarefas tiradas do dia a dia de um programador (carrinho de compras, login, API, testes, bugs para consertar), um treino com exercícios sorteados, modo livre e uma régua que estima o quanto falta para o perfil de desenvolvedor júnior. Quando você erra, explica o que aconteceu, por quê, como consertar e o erro que o Python mostraria.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monte o Python">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Fredoka";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13151b);--ink:light-dark(#151821,#eef0f5);--soft:light-dark(#5a6070,#a6acba);--card:light-dark(#f3f4f7,#1d2029);--line:light-dark(#dfe2e8,#2e323d);--ok:#1f9d55;--no:#d6455d;--gold:#e8a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}h3{font-size:18px;margin-bottom:6px}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font:600 16px Fredoka,sans-serif;border-radius:999px;padding:6px 14px;background:var(--card);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.pill svg{width:18px;height:18px}
+.jr{font:700 15px Nunito,sans-serif;color:var(--ink);border:2px solid var(--ink);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:44px;display:inline-flex;gap:10px;align-items:center;cursor:pointer}
+.mb{width:90px;height:10px;border-radius:99px;background:var(--card);overflow:hidden;display:block}
+.mb i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.tabs{display:flex;gap:4px;margin-top:16px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tab{font:700 16px Nunito,sans-serif;border:0;background:none;color:var(--soft);padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.dot:focus-visible,.pc:focus-visible,.slot:focus-visible,.chip:focus-visible,.jr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.path{display:flex;flex-wrap:wrap;gap:10px 8px;padding:16px 2px 8px;align-items:center}
+.lvl{flex:0 0 auto;font:600 13px Fredoka,sans-serif;color:#fff;background:var(--c);border-radius:8px;padding:4px 10px;margin-left:6px}
+.dot{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font:600 15px Fredoka,sans-serif;color:var(--soft);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 4px 0 #157a41}
+.dot.cur{border-color:var(--gold);color:var(--ink);box-shadow:0 4px 0 var(--gold);transform:scale(1.08)}
+.dot.done.cur{color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+.chip{font:700 14px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lesson{margin-top:10px;border:2px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start}
+.lesson .k{font:600 15px Fredoka,sans-serif;color:var(--soft)}
+.lesson h2{margin:2px 0 8px}
+.lesson p{margin:0;font-size:17px;max-width:76ch}
+.ctx{background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:8px!important;font-size:16px!important}
+.ctx b{font-family:Fredoka,sans-serif;font-weight:600}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:12px;max-width:520px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{font:700 15px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 16px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.go{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 3px 0 #157a41}
+.fb{grid-column:1/-1;border-radius:14px;padding:16px 18px;font-size:16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.fb.no{background:color-mix(in srgb,var(--no) 11%,var(--bg))}
+.fb.tip{background:var(--card)}
+.fb>div{flex:1 1 360px}
+.fb b.h{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;display:block;margin-bottom:6px}
+.fb.ok b.h{color:var(--ok)}.fb.no b.h{color:var(--no)}
+.fb p{margin:6px 0 0;max-width:82ch}
+.fb dl{margin:0;display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:8px 14px;max-width:900px}
+.fb dt{font-weight:700;color:var(--soft);font-size:14px;padding-top:2px}
+.fb dd{margin:0}
+.fb pre{margin:0;background:#11141b;color:#ffb4c0;border-radius:10px;padding:8px 12px;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap}
+.fb pre.sol{color:#e8ecf3;margin-top:8px}
+.fb .lb{font-weight:700;color:var(--soft);font-size:14px;display:block;margin-top:10px}
+.fb .fa{display:flex;gap:8px;flex-wrap:wrap}
+.yt{display:inline-block;margin-top:8px;font-weight:700;color:var(--no);text-decoration:none;white-space:nowrap}
+.yt:hover{text-decoration:underline}
+.type{grid-column:1/-1}
+.type p{margin:0 0 10px;font-size:17px;font-weight:700}
+.tycode{background:#11141b;color:#e8ecf3;border-radius:14px;padding:14px 16px;font:15px/2.1 "JetBrains Mono",monospace;overflow-x:auto}
+.tl{white-space:pre;min-height:1.2em}
+.blank{font:16px "JetBrains Mono",monospace;width:calc(var(--w)*1ch + 14px);background:#262c3a;color:#fff;border:0;border-bottom:2px solid var(--gold);border-radius:5px;padding:2px 5px;margin:0 1px}
+.blank:focus{outline:2px solid var(--gold)}
+.blank.bad{border-color:var(--no);background:#3d1f27}
+.blank.good{border-color:var(--ok);background:#173326}
+@media(max-width:600px){.fb dl{grid-template-columns:1fr;gap:2px}.fb dd{margin-bottom:8px}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <h1>Monte o Python</h1>
+    <div class="stats">
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z" fill="#e8a400"/></svg><span id="xp">0 XP</span></span>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#f26b38"/></svg><span id="streak">0 seguidos</span></span>
+      <button class="jr" id="jrBtn" type="button" aria-label="Ver o quanto falta para júnior"><span>Rumo ao júnior</span><span class="mb"><i id="jrFill" style="width:0"></i></span><b id="jrPct">0%</b></button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" id="tabL" aria-selected="true" type="button">Trilha</button><button class="tab" role="tab" id="tabC" aria-selected="false" type="button">Curso em Vídeo</button><button class="tab" role="tab" id="tabT" aria-selected="false" type="button">Treino sem fim</button><button class="tab" role="tab" id="tabF" aria-selected="false" type="button">Modo livre</button><button class="tab" role="tab" id="tabP" aria-selected="false" type="button">Rumo ao júnior</button></div>
+
+  <div id="trail"><div class="path" id="path" aria-label="Lições"></div></div>
+  <div class="chips" id="chips" hidden aria-label="Escolha o que treinar"></div>
+  <div class="lesson" id="lcard">
+    <div><div class="k" id="lnum"></div><h2 id="ltitle"></h2><p class="ctx" id="lctx"></p><p id="ltext"></p><div class="bar" id="barw"><i id="barfill"></i></div></div>
+    <div class="acts"><button class="btn" id="hint" type="button">Dica</button><button class="btn" id="restart" type="button">Recomeçar</button><button class="btn" id="newx" type="button" hidden>Outro exercício</button><button class="btn go" id="check" type="button">Verificar</button></div>
+    <div class="type" id="type" hidden><p id="tyd"></p><div class="tycode" id="tycode"></div></div>
+    <div class="fb" id="fb" hidden aria-live="polite"></div>
+  </div>
+  <div id="free" hidden>
+    <div class="lesson"><div><h2>Modo livre</h2><p>Monte o que quiser, sem regras de lição. O jogo ainda avisa quando uma peça não pode ficar num lugar.</p></div>
+    <div class="acts"><button class="btn" id="ex" type="button">Exemplo pronto</button><button class="btn" id="clear" type="button">Começar do zero</button></div></div>
+  </div>
+
+<style>
+.app{display:grid;grid-template-columns:210px minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:18px;align-items:start}
+.msg{grid-column:1/-1;border-radius:12px;padding:10px 14px;background:var(--card);font-size:16px;min-height:46px;border-left:6px solid var(--soft)}
+.msg.ok{border-color:var(--ok)}.msg.no{border-color:var(--no)}.msg.info{border-color:var(--gold)}
+.msg b{font-family:Fredoka,sans-serif;font-weight:600}
+.pal{display:flex;flex-direction:column;gap:6px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}
+.pal .t{font-size:13px;color:var(--soft);font-weight:700;margin-top:6px}
+.pc{--c:#888;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:2px solid var(--c);border-left-width:8px;background:color-mix(in srgb,var(--c) 10%,var(--bg));color:var(--ink);border-radius:10px;padding:4px 10px;cursor:pointer;font:700 15px Nunito,sans-serif;min-height:44px}
+.pc code{font-size:12.5px;font-weight:400;color:var(--soft);white-space:nowrap;background:none;padding:0}
+.pc[aria-pressed=true]{background:var(--c);color:#fff;transform:translateX(4px)}
+.pc[aria-pressed=true] code{color:#fff}
+.board{display:flex;flex-direction:column;gap:10px}
+.box{--c:#888;border:3px solid var(--c);border-radius:14px;background:color-mix(in srgb,var(--c) 8%,var(--bg));padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.box.leaf{border-width:2px;border-left-width:8px;padding:6px 8px}
+.box.prog{--c:var(--ink);border-style:dashed;background:var(--bg)}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind{font:600 13px Fredoka,sans-serif;background:var(--c);color:#fff;border:0;border-radius:6px;padding:3px 9px;cursor:pointer;min-height:28px}
+.kind::after{content:" ?";opacity:.75}
+.prog>.hd .kind{color:var(--bg);cursor:default}.prog>.hd .kind::after{content:""}
+.ln{font:15px "JetBrains Mono",monospace;display:flex;align-items:center;flex-wrap:wrap;gap:2px;flex:1;white-space:pre}
+.ln input{font:16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:6px;padding:2px 5px;max-width:100%}
+.ln input:focus{outline:2px solid var(--c);border-color:var(--c)}
+.x{border:0;background:none;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;width:36px;height:36px;border-radius:8px;margin-left:auto}
+.x:hover{background:var(--card);color:var(--no)}
+.kids{display:flex;flex-direction:column;gap:8px;padding-left:16px;border-left:2px dotted color-mix(in srgb,var(--c) 50%,transparent)}
+.slot{font:700 14px Nunito,sans-serif;border:2px dashed var(--line);background:none;color:var(--soft);border-radius:10px;min-height:40px;cursor:pointer;text-align:left;padding:6px 12px}
+.slot.can{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.slot.cant{opacity:.45}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.side{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--ok)}
+.code{background:#11141b;color:#e8ecf3;border-radius:14px;padding:14px 16px;font:14px/1.65 "JetBrains Mono",monospace;min-height:160px}
+.cl{white-space:pre-wrap;overflow-wrap:anywhere}
+.cl span{border-bottom:2px solid var(--c)}
+.cm{color:#8b93a5;font-style:italic}
+.gap{height:.8em}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pal{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;position:static;max-height:none}.pal .t{width:100%}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.lesson{grid-template-columns:1fr;padding:14px}.acts{justify-content:flex-start}.pal{position:sticky;top:0;z-index:5;flex-wrap:nowrap;overflow-x:auto;background:var(--bg);padding:8px 0}.pal .t{display:none}.pc{flex:0 0 auto}.side{position:static}.kids{padding-left:10px}}
+</style>
+  <div class="app" id="app">
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="pal" id="pal"></div>
+    <div class="board" id="board"></div>
+    <div class="side">
+      <div class="shd"><h3>O código que você montou</h3><label class="sw"><input type="checkbox" id="com" checked> Explicar cada linha</label></div>
+      <div class="code" id="code"></div>
+      <button class="btn" id="undo" type="button" style="align-self:flex-start">↶ Desfazer</button>
+    </div>
+  </div>
+
+<style>
+.prog{margin-top:18px;display:flex;flex-direction:column;gap:22px}
+.hero{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 32px;align-items:center}
+.hero .k{font:600 15px Fredoka,sans-serif;opacity:.75}
+.big{font:600 clamp(52px,8vw,84px)/1 Fredoka,sans-serif}
+.lvlname{font:600 20px Fredoka,sans-serif;color:var(--gold)}
+.ruler .rb{height:18px;border-radius:99px;background:color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden}
+.ruler .rb i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
+.marks{position:relative;height:44px;font-size:13px}
+.marks span{position:absolute;top:6px;transform:translateX(-50%);text-align:center;line-height:1.2;white-space:nowrap;border-left:2px solid currentColor;padding-left:4px;transform:none;opacity:.8}
+.hero p{margin:4px 0 0;opacity:.85;max-width:70ch}
+.nxt{border:2px solid var(--gold);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.nxt b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.nxt p{margin:2px 0 0}
+.skl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.sk{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sk .sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sk .sh b{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+.sk .sh span{font:600 18px Fredoka,sans-serif}
+.sk .bar{margin-top:0;max-width:none}
+.sk .sm{font-size:14px;color:var(--soft)}
+.sk .sa{display:flex;gap:8px;flex-wrap:wrap}
+.sk .sa .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.sk.ext .bar i{background:var(--gold)}
+.sk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:4px 0;min-height:32px}
+.sk label input{width:20px;height:20px;flex:none;accent-color:var(--gold);margin-top:2px}
+.how{font-size:14px;color:var(--soft);max-width:90ch;margin:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+  <div class="prog" id="prog" hidden>
+    <div class="hero">
+      <div><div class="k">Você está a</div><div class="big" id="pBig">0%</div><div class="lvlname" id="pLvl"></div></div>
+      <div class="ruler"><div class="k">do perfil que as vagas de desenvolvedor Python júnior pedem</div><div class="rb" style="margin-top:8px"><i id="pFill" style="width:0"></i></div>
+        <div class="marks"><span style="left:25%">25<br>base</span><span style="left:50%">50<br>estágio</span><span style="left:70%">70<br>quase júnior</span><span style="left:85%">85<br>júnior</span></div>
+        <p id="pSplit"></p></div>
+    </div>
+    <div class="nxt" id="pNext"></div>
+    <div><h3>Aprendido aqui no jogo</h3><p class="how" style="margin-bottom:10px">Cada habilidade conta 75% pelas lições da trilha e 25% por 5 treinos certos daquele assunto.</p><div class="skl" id="pGame"></div></div>
+    <div><h3>Estudado fora do jogo</h3><p class="how" style="margin-bottom:10px">O mercado pede coisas que um jogo de caixas não ensina. Marque só o que você já consegue fazer sozinho, sem tutorial aberto.</p><div class="skl" id="pExt"></div></div>
+    <p class="how">Como a régua é feita: os pesos seguem os requisitos que mais aparecem em vagas de Python júnior no Brasil. Git lidera, seguido de Python com listas, dicionários e funções, depois APIs e SQL básico, testes automatizados e noções de cloud. É uma estimativa para orientar o estudo, não um certificado. Nenhuma régua substitui ter projetos seus no GitHub.</p>
+  </div>
+</div></section>
+
+<style>
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.rule{--c:#888;border-top:8px solid var(--c);background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rh b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.rh code{font-size:13px}
+.rule dl{margin:0;display:grid;gap:6px}
+.rule dt{font-weight:700;font-size:13px;color:var(--soft)}
+.rule dd{margin:0}
+.rule summary{list-style:none;cursor:pointer;font:700 15px Nunito,sans-serif;border:2px solid var(--c);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.rule summary::-webkit-details-marker{display:none}
+.rule summary::after{content:"+";font-size:20px;line-height:1}
+.rule details[open] summary{background:var(--c);color:#fff}
+.rule details[open] summary::after{content:"−"}
+.rule details p{margin:10px 0 8px}
+.rule pre{margin:0;background:#11141b;color:#e8ecf3;border-radius:10px;padding:10px 12px;font:13.5px/1.6 "JetBrains Mono",monospace}
+.foot{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Guia das peças: onde usar cada uma</h2>
+  <p style="margin:0;color:var(--soft);max-width:70ch">Cada cartão diz onde a peça fica, o que cabe dentro dela e quando usar. Toque em “O que é?” para a explicação curta e um exemplo.</p>
+  <div class="guide" id="guide"></div>
+  <p class="foot">O Python até permite algumas coisas a mais, como classe dentro de classe. Este jogo segue o jeito que a maioria dos programadores escreve no dia a dia.</p>
+</div></section>
+
+<script>
+{
+/* ---------- peças ---------- */
+const T={
+ var:{g:"Dados",n:"Variável",c:"#f26b38",code:"nome = valor",D:{name:"total",val:"0"},tpl:["@name"," = ","@val"],where:"Em qualquer lugar, menos solta direto na classe.",inside:"Nada, é uma linha só.",when:"Para guardar um valor e usar depois: um total, um contador, uma resposta.",more:"Uma caixa com etiqueta. O = quer dizer “guarde”: o Python calcula o lado direito e guarda na caixa da esquerda. Por isso total = total + 1 funciona.",ex:"total = 0\ntotal = total + 10"},
+ lis:{g:"Dados",n:"Lista",c:"#0e9aa7",code:"nome = [ ]",D:{name:"itens",items:'"a", "b"'},tpl:["@name"," = [","@items","]"],where:"Em qualquer lugar, menos solta direto na classe.",inside:"Nada, os itens vão entre os colchetes.",when:"Para guardar vários valores juntos, em ordem.",more:"Uma fila de valores. A contagem começa no 0: lista[0] é o primeiro. len(lista) conta os itens e lista.append(x) põe mais um no fim.",ex:'frutas = ["maçã", "uva"]\nfrutas[0]  # "maçã"'},
+ dic:{g:"Dados",n:"Dicionário",c:"#0f766e",code:"nome = {chave: valor}",D:{name:"usuario",items:'"nome": "Ana"'},tpl:["@name"," = {","@items","}"],where:"Em qualquer lugar, menos solto direto na classe.",inside:"Nada, os pares vão entre as chaves.",when:"Para guardar uma ficha com etiquetas: dados de um usuário, de um pedido, a resposta de uma API.",more:"Uma ficha de cadastro: cada valor tem uma etiqueta, a chave. Você pega o valor pela etiqueta: usuario[\"nome\"]. É o mesmo formato do JSON que as APIs usam.",ex:'pedido = {"id": 7, "total": 99.9}\npedido["total"]  # 99.9'},
+ dec:{g:"Decisões",n:"Decisão",c:"#2f6fd6",box:1,code:"if condicao:",D:{cond:"condicao"},tpl:["if ","@cond",":"],where:"Em qualquer lugar, menos direto na classe.",inside:"Qualquer peça, inclusive outras decisões e repetições.",when:"Quando o programa precisa escolher: só fazer algo se a condição for verdade.",more:"Uma pergunta de sim ou não. Se a resposta for verdade, roda o que está dentro; se não, pula. Comparadores: == igual, != diferente, > maior, < menor, >= maior ou igual, <= menor ou igual.",ex:'if saldo >= valor:\n    print("Pode sacar")'},
+ eli:{g:"Decisões",n:"Senão se",c:"#5b8def",box:1,code:"elif condicao:",D:{cond:"condicao"},tpl:["elif ","@cond",":"],where:"Logo depois de uma Decisão ou de outro elif, no mesmo nível.",inside:"Qualquer peça.",when:"Quando há mais de dois caminhos: faixas de frete, notas, níveis de cliente.",more:"“Senão, se...”: uma nova pergunta, feita só quando o if de cima deu falso. Pode ter vários seguidos. O Python para no primeiro que der verdade.",ex:'if nota >= 9:\n    print("A")\nelif nota >= 7:\n    print("B")\nelse:\n    print("C")'},
+ els:{g:"Decisões",n:"Senão",c:"#6366f1",box:1,code:"else:",D:{},tpl:["else:"],where:"Logo depois de uma Decisão ou de um elif, no mesmo nível.",inside:"Qualquer peça.",when:"Para dizer o que fazer quando nenhuma condição deu verdade.",more:"O “caso contrário”. Não tem pergunta: pega tudo o que o if e os elif recusaram. Sempre roda um bloco só.",ex:'if idade >= 18:\n    print("Pode")\nelse:\n    print("Não pode")'},
+ rep:{g:"Repetições",n:"Repetição",c:"#d99a00",box:1,code:"for item in itens:",D:{item:"item",iter:"itens"},tpl:["for ","@item"," in ","@iter",":"],where:"Em qualquer lugar, menos direto na classe.",inside:"Qualquer peça.",when:"Quando você tem uma lista e quer fazer algo com cada item.",more:"Uma esteira: passa por cada item, um de cada vez, e para sozinha quando os itens acabam. A variável do for vale um item diferente a cada volta.",ex:"for preco in precos:\n    print(preco)"},
+ whl:{g:"Repetições",n:"Enquanto",c:"#0369a1",box:1,code:"while condicao:",D:{cond:"condicao"},tpl:["while ","@cond",":"],where:"Em qualquer lugar, menos direto na classe.",inside:"Qualquer peça. Mude algo lá dentro para ele um dia parar.",when:"Quando você não sabe quantas vezes vai repetir: tentar de novo, esperar uma resposta.",more:"Repete enquanto a pergunta for verdade. Se nada lá dentro fizer a pergunta ficar falsa, ele repete para sempre: é o loop infinito.",ex:"tentativas = 0\nwhile tentativas < 3:\n    tentativas = tentativas + 1"},
+ brk:{g:"Repetições",n:"break",c:"#92400e",code:"break",D:{},tpl:["break"],where:"Dentro de um for ou while, quase sempre dentro de um if.",inside:"Nada, é uma linha só.",when:"Para parar de procurar assim que achar.",more:"Uma saída de emergência da repetição: para na hora, mesmo que ainda tenham itens.",ex:"for n in numeros:\n    if n == 42:\n        break"},
+ fun:{g:"Funções",n:"Função",c:"#8a5cd1",box:1,code:"def nome():",D:{name:"calcular",p:""},tpl:["def ","@name","(","@p","):"],where:"Solta no programa.",inside:"Variáveis, decisões, repetições, return, chamadas.",when:"Para uma tarefa que se repete: calcular, validar, formatar.",more:"Uma máquina: escreve uma vez, usa quantas vezes quiser. Os parâmetros são as entradas e o return é a saída.",ex:"def dobro(n):\n    return n * 2\n\ndobro(5)  # 10"},
+ ret:{g:"Funções",n:"return",c:"#475569",code:"return valor",D:{val:"valor"},tpl:["return ","@val"],where:"Dentro de uma função ou de um método.",inside:"Nada, é uma linha só.",when:"Para entregar o resultado de volta para quem chamou.",more:"Entrega o valor e encerra a função na hora, mesmo que tenha linhas embaixo. Função sem return devolve None, o “nada” do Python.",ex:"def soma(a, b):\n    return a + b"},
+ cal:{g:"Funções",n:"Chamada",c:"#9a3412",code:"objeto.acao()",D:{expr:"objeto.acao()"},tpl:["@expr"],where:"Em qualquer lugar, menos solta direto na classe.",inside:"Nada, é uma linha só.",when:"Para mandar uma função ou um método trabalhar.",more:"Os parênteses no final são o botão de ligar. Sem eles, você só falou o nome, sem executar nada.",ex:'emails.append("ana@email.com")\nconta.depositar(50)'},
+ prt:{g:"Funções",n:"print",c:"#64748b",code:"print(...)",D:{txt:'"Olá"'},tpl:["print(","@txt",")"],where:"Em qualquer lugar, menos solto direto na classe.",inside:"Nada, é uma linha só.",when:"Para mostrar algo na tela, principalmente para conferir se o programa está certo.",more:"Com aspas, mostra o texto do jeito que está escrito. Sem aspas, mostra o valor guardado na variável. Com f antes das aspas, troca o que estiver entre { } pelo valor.",ex:'print("Olá")\nprint(total)\nprint(f"Total: {total}")'},
+ cls:{g:"Objetos",n:"Classe",c:"#d6455d",box:1,code:"class Nome:",D:{name:"Usuario"},tpl:["class ","@name",":"],where:"Solta no programa, no nível de fora.",inside:"Métodos.",when:"Quando vai ter várias coisas do mesmo tipo, cada uma com seus dados: usuários, produtos, contas.",more:"Um molde, como a forma de um bolo. A forma não é um bolo, mas faz quantos você quiser. Cada coisa feita com o molde é um objeto.",ex:"class Produto:\n    def __init__(self, preco):\n        self.preco = preco"},
+ met:{g:"Objetos",n:"Método",c:"#24945f",box:1,code:"def nome(self):",D:{name:"acao",p:""},tpl:["def ","@name","(self, ","@p","):"],where:"Direto dentro de uma classe.",inside:"Quase tudo: atributos, variáveis, decisões, repetições, return.",when:"Para uma ação que o objeto sabe fazer: sacar, aplicar desconto, cancelar.",more:"Uma função que mora dentro da classe. O primeiro parâmetro é sempre self, que é o próprio objeto. O __init__ é o método que roda sozinho quando o objeto nasce.",ex:"def sacar(self, valor):\n    self.saldo = self.saldo - valor"},
+ attr:{g:"Objetos",n:"Atributo",c:"#a16207",code:"self.nome = valor",D:{name:"nome",val:"valor"},tpl:["self.","@name"," = ","@val"],where:"Dentro de um método, quase sempre o __init__.",inside:"Nada, é uma linha só.",when:"Para guardar uma informação de cada objeto: nome, saldo, preço.",more:"Uma informação grudada no objeto. Variável comum some quando o método acaba; com self. na frente, fica guardada enquanto o objeto existir.",ex:"self.saldo = 0\nself.nome = nome"},
+ obj:{g:"Objetos",n:"Objeto",c:"#e0457b",code:"nome = Classe()",D:{name:"objeto",args:""},tpl:["@name"," = ","#cls","(","@args",")"],where:"Fora da classe, depois que ela foi escrita.",inside:"Nada, é uma linha só.",when:"Quando você precisa de uma coisa de verdade feita com o molde.",more:"Uma coisa de verdade feita com o molde. Cada objeto guarda os próprios dados: duas contas da mesma classe têm saldos diferentes.",ex:'camisa = Produto("Camisa", 59.9)\ncamisa.preco  # 59.9'},
+ try:{g:"Erros e testes",n:"Tentar",c:"#c026d3",box:1,code:"try:",D:{},tpl:["try:"],where:"Em qualquer lugar, menos direto na classe.",inside:"As linhas que podem dar erro.",when:"Quando algo pode falhar: converter texto, ler arquivo, chamar API.",more:"Uma rede de proteção. Se algo dentro dela der erro, o programa não cai: pula para o except.",ex:'try:\n    idade = int(texto)\nexcept ValueError:\n    print("Só números")'},
+ exc:{g:"Erros e testes",n:"Se der erro",c:"#9d174d",box:1,code:"except Erro:",D:{err:"ValueError"},tpl:["except ","@err",":"],where:"Logo depois de um try, no mesmo nível.",inside:"O que fazer quando o erro acontecer.",when:"Sempre junto de um try, com o nome do erro esperado.",more:"O que fazer quando o erro acontece. Diga o nome do erro: ValueError (texto que não vira número), KeyError (chave que não existe), ZeroDivisionError (divisão por zero).",ex:'except KeyError:\n    email = "não informado"'},
+ ast:{g:"Erros e testes",n:"assert",c:"#15803d",code:"assert condicao",D:{cond:"resultado == esperado"},tpl:["assert ","@cond"],where:"Em qualquer lugar, normalmente dentro de uma função test_.",inside:"Nada, é uma linha só.",when:"Para provar que o código faz o que deveria.",more:"Uma afirmação: “isto tem que ser verdade”. Se for, nada acontece. Se não for, aparece AssertionError. É a base dos testes automatizados com pytest.",ex:"def test_dobro():\n    assert dobro(5) == 10"},
+ imp:{g:"Módulos",n:"Importar",c:"#0891b2",code:"import modulo",D:{mod:"math"},tpl:["import ","@mod"],where:"No topo do programa, antes de tudo.",inside:"Nada, é uma linha só.",when:"Para usar uma caixa de ferramentas pronta: math, random, datetime.",more:"Traz um módulo inteiro. Depois você usa as ferramentas dele com ponto: math.sqrt(16), random.choice(lista).",ex:"import math\nmath.sqrt(16)  # 4.0"},
+ frm:{g:"Módulos",n:"Importar de",c:"#0e7490",code:"from modulo import nome",D:{mod:"random",name:"randint"},tpl:["from ","@mod"," import ","@name"],where:"No topo do programa, antes de tudo.",inside:"Nada, é uma linha só.",when:"Para trazer só uma ferramenta de um módulo e usar sem o nome dele na frente.",more:"Pega só uma peça do módulo. Com from random import randint, você escreve randint(1, 6) direto, sem random. na frente.",ex:"from random import randint\ndado = randint(1, 6)"}
+};
+const IDF=["name","item"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let uid=1,root,sel=null,pre=null,hist=[],fails=0,S={mode:"L",cur:0,done:[],xp:0,streak:0,free:null,com:true,tr:null,trn:0,tf:"all",tc:{},hit:{},miss:{},ext:{},cv:0,cvd:[],cst:0};
+const mk=(t,props,ch)=>{const n={id:uid++,t,...T[t].D,...(props||{})};if(T[t].box)n.ch=ch||[];return n};
+const P=(...ch)=>({id:0,t:"prog",ch});
+function all(n,out=[]){out.push(n);(n.ch||[]).forEach(k=>all(k,out));return out}
+function chain(id,n=root,acc=[]){const a=[...acc,n];if(n.id===id)return a;for(const k of n.ch||[]){const r=chain(id,k,a);if(r)return r}return null}
+const classes=(r=root)=>all(r).filter(n=>n.t==="cls");
+const lc=s=>String(s??"").trim().toLowerCase();
+const nos=s=>lc(s).replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,"").replace(/'/g,'"');
+const find=(t,f=()=>1,from=root)=>all(from).filter(n=>n!==from&&n.t===t&&f(n));
+const top=(t,f=()=>1)=>root.ch.find(n=>n.t===t&&f(n));
+const clsName=(n,r=root)=>{const cs=classes(r);const c=cs.find(k=>k.id===n.ref)||cs[cs.length-1];return c?c.name:"???"};
+const kid=(par,t,f=()=>1)=>(par&&par.ch||[]).filter(n=>n.t===t&&f(n));
+const at=(par,n)=>(par&&par.ch||[]).indexOf(n);
+const nextOf=(par,n)=>{const i=at(par,n);return i>=0?par.ch[i+1]:null};
+/* atalhos para montar programas */
+const V=(name,val)=>mk("var",{name,val}),Pr=txt=>mk("prt",{txt}),D=(cond,ch)=>mk("dec",{cond},ch),Ei=(cond,ch)=>mk("eli",{cond},ch),El=ch=>mk("els",{},ch),
+ F=(name,p,ch)=>mk("fun",{name,p},ch),R=val=>mk("ret",{val}),Fo=(item,iter,ch)=>mk("rep",{item,iter},ch),W=(cond,ch)=>mk("whl",{cond},ch),
+ Li=(name,items)=>mk("lis",{name,items}),Di=(name,items)=>mk("dic",{name,items}),C=expr=>mk("cal",{expr}),A=cond=>mk("ast",{cond}),
+ Tr=ch=>mk("try",{},ch),Ex=(err,ch)=>mk("exc",{err},ch),Cl=(name,ch)=>mk("cls",{name},ch),Me=(name,p,ch)=>mk("met",{name,p},ch),
+ At=(name,val)=>mk("attr",{name,val}),Ob=(name,args,c)=>{const o=mk("obj",{name,args});o.ref=c.id;return o},Bk=()=>mk("brk");
+
+function why(t,anc){const p=anc[anc.length-1],inCls=p.t==="cls",has=k=>anc.some(a=>a.t===k),last=p.ch[p.ch.length-1],lt=last&&last.t;
+ if(t==="cls")return p.t==="prog"?null:"Classe fica solta no programa, no nível de fora. Ela é o molde, não vai dentro de outra peça.";
+ if(t==="met")return inCls?null:(p.t==="prog"?"Fora de uma classe, uma ação assim se chama Função. Método é a ação que mora dentro da classe.":"Método só pode ficar direto dentro de uma classe.");
+ if(t==="fun")return p.t==="prog"?null:(inCls?"Dentro da classe, uma ação se chama Método. Use a peça Método.":"Função fica solta no programa, não dentro de outra peça.");
+ if(inCls)return "Direto dentro da classe só vão métodos. Coloque essa peça dentro de um método.";
+ if(t==="els")return lt==="dec"||lt==="eli"?null:"O Senão (else) só pode vir logo depois de uma Decisão (if) ou de um elif, no mesmo nível. Use o espaço logo abaixo da caixa azul.";
+ if(t==="eli")return lt==="dec"||lt==="eli"?null:"O Senão se (elif) só pode vir logo depois de uma Decisão (if) ou de outro elif, no mesmo nível.";
+ if(t==="exc")return lt==="try"||lt==="exc"?null:"O except só pode vir logo depois de um Tentar (try), no mesmo nível. Use o espaço logo abaixo da caixa do try.";
+ if(t==="attr")return has("met")?null:"Atributo (self.algo) só existe dentro de um método, porque o self quer dizer “este objeto aqui”. Fora do método não tem self.";
+ if(t==="obj")return classes().length?null:"Primeiro crie o molde: coloque uma Classe no programa. Sem molde, não dá para fazer o objeto.";
+ if(t==="ret")return(has("fun")||has("met"))?null:"return devolve o resultado de uma função ou de um método. Solto no programa, não tem para quem devolver.";
+ if(t==="brk")return(has("rep")||has("whl"))?null:"break serve para sair de uma repetição. Fora de um for ou while, não tem do que sair.";
+ return null}
+function lineText(n,r=root){if(n.t==="exc"&&!String(n.err).trim())return"except:";let s=T[n.t].tpl.map(p=>p[0]==="@"?n[p.slice(1)]:p==="#cls"?clsName(n,r):p).join("");if(n.t==="met"&&!String(n.p).trim())s=s.replace("(self, ):","(self):");return s}
+function explain(n){const v=k=>String(n[k]).trim()||"nada";switch(n.t){
+ case"cls":return `Cria o molde ${n.name}. Sozinho ele não faz nada: serve para fabricar objetos ${n.name}.`;
+ case"met":return n.name==="__init__"?`Método especial: roda sozinho quando um objeto novo nasce${n.p?` e recebe ${n.p}`:""}. É aqui que se guardam os atributos.`:`Ensina a ação ${n.name} para todo objeto da classe. Para usar: objeto.${n.name}(${n.p||""}).`;
+ case"fun":return `Cria a máquina ${n.name}${n.p?`, que recebe ${n.p}`:""}. Ela só trabalha quando alguém chama ${n.name}(${n.p||""}).`;
+ case"attr":return `Guarda ${v("val")} no atributo ${n.name} deste objeto. O self quer dizer “este objeto aqui”.`;
+ case"var":return `Calcula ${v("val")} e guarda na caixa ${n.name}.`;
+ case"lis":return String(n.items).trim()?`Cria a lista ${n.name} com: ${v("items")}.`:`Cria a lista ${n.name}, vazia por enquanto.`;
+ case"dic":return `Cria a ficha ${n.name}: cada valor tem uma etiqueta (a chave).`;
+ case"obj":return `Usa o molde ${clsName(n)} para fabricar um objeto novo e chama ele de ${n.name}.`;
+ case"dec":return `Pergunta: ${v("cond")}? Se for verdade, roda o que está dentro. Se não, pula.`;
+ case"eli":return `Se a pergunta de cima deu falso, pergunta outra: ${v("cond")}?`;
+ case"els":return "Se nenhuma pergunta de cima deu verdade, roda o que está aqui dentro.";
+ case"rep":return `Pega cada item de ${v("iter")}, um de cada vez, chama de ${n.item} e repete o que está dentro.`;
+ case"whl":return `Enquanto ${v("cond")} for verdade, repete o que está dentro.`;
+ case"brk":return "Para a repetição na hora e sai dela.";
+ case"cal":return `Executa ${v("expr")}: manda essa função ou método trabalhar agora.`;
+ case"prt":return /^\s*f["']/i.test(n.txt)?`Mostra o texto na tela, trocando o que está entre { } pelo valor guardado.`:/^\s*["']/.test(n.txt)?`Mostra o texto ${v("txt")} na tela, do jeito que está escrito.`:`Mostra na tela o valor de ${v("txt")}.`;
+ case"ret":return `Devolve ${v("val")} para quem chamou e encerra aqui.`;
+ case"try":return "Tenta rodar o que está dentro. Se der erro, em vez de cair, pula para o except.";
+ case"exc":return String(n.err).trim()?`Se no try acontecer um ${n.err}, roda isto em vez de deixar o programa cair.`:"Pega qualquer erro do try. Cuidado: esconde até os erros que você não esperava.";
+ case"ast":return `Teste: afirma que ${v("cond")} é verdade. Se não for, aparece AssertionError.`;
+ case"imp":return `Traz o módulo ${v("mod")} para usar as ferramentas dele com ${n.mod}.algo.`;
+ case"frm":return `Traz só ${n.name} do módulo ${v("mod")}, para usar direto, sem o nome do módulo na frente.`}}
+
+/* ---------- catálogo de erros: por que você errou ---------- */
+const E={
+ falta:{t:"Falta uma peça",p:"O programa só faz o que está escrito. Se a peça não está lá, aquela parte simplesmente não acontece."},
+ nome:{t:"Nome diferente",p:"Para o Python, nomes são exatos. Um nome diferente do combinado é tratado como algo que nunca foi criado."},
+ maiusc:{t:"Maiúscula e minúscula contam",p:"Para o Python, Produto e produto são nomes diferentes, assim como True e true. Uma letra trocada já é outro nome."},
+ valor:{t:"Valor diferente do pedido",p:"A estrutura está certa, mas o valor não é o combinado. Em programação, um detalhe no valor muda o resultado."},
+ cond:{t:"A pergunta está diferente",p:"A condição é a pergunta que decide o caminho. Se a pergunta muda, o programa decide diferente, e é assim que nascem muitos bugs."},
+ igual:{t:"Um = guarda, dois == comparam",p:"total = 0 guarda o valor 0. total == 0 pergunta se total vale 0. Numa condição você está perguntando, então são dois."},
+ sinal:{t:"Sinal na ordem errada",p:"Os comparadores têm ordem fixa: >= e <=, com o = sempre por último. => e =< não existem em Python."},
+ fronteira:{t:"Cuidado com a fronteira",p:"Bugs adoram as bordas. Com > em vez de >=, o valor exatamente igual ao limite fica de fora. Sempre pergunte: e se for igual?"},
+ aspas:{t:"Texto precisa de aspas",p:"Sem aspas, o Python acha que a palavra é o nome de uma variável e vai procurar por ela. Texto de verdade sempre vai entre aspas."},
+ aspasSobra:{t:"Aspas demais",p:"Com aspas, o Python mostra a palavra do jeito que está escrita. Sem aspas, mostra o valor guardado. print(\"total\") mostra a palavra total; print(total) mostra o número."},
+ tipo:{t:"Texto não é número",p:"Com aspas, \"10\" é texto. Texto não faz conta com número: \"10\" + 5 trava o programa. Números vão sem aspas."},
+ decimal:{t:"Decimal usa ponto",p:"Em Python, o decimal é com ponto: 49.90. A vírgula separa itens, então 49,90 vira dois números, 49 e 90, sem erro nenhum na tela. É um bug silencioso."},
+ conta:{t:"Símbolos de conta",p:"Python usa + para somar, - para subtrair, * para multiplicar e / para dividir. Um x seria lido como o nome de uma variável."},
+ fstr:{t:"Faltou o f",p:"O f antes das aspas liga a troca de valores. Sem ele, o Python mostra o texto do jeito que está, com as chaves e tudo."},
+ chaves:{t:"Variável entre chaves",p:"Num f-string, só é trocado pelo valor o que estiver entre { }. O resto é texto normal."},
+ ordem:{t:"Ordem das linhas",p:"O Python lê de cima para baixo, uma linha por vez. Se você usa algo antes de criar, naquele momento ele ainda não existe."},
+ lugar:{t:"Peça no lugar errado",p:"Em Python, onde a linha fica muda o que ela faz. Dentro de um if, só roda se a condição for verdade. Dentro de um for, roda a cada volta. Fora, roda uma vez."},
+ dentro:{t:"Dentro ou fora do for",p:"O recuo diz a quem a linha pertence. Dentro do for, ela roda a cada volta. Depois do for, roda uma vez só, com o resultado final."},
+ acum:{t:"Somar ao que já tinha",p:"total = total + preco pega o valor antigo, soma o novo e guarda de volta. Sem o total do lado direito, cada volta apaga a anterior."},
+ infinito:{t:"Loop infinito",p:"O while repete enquanto a condição for verdade. Se nada lá dentro leva a condição a ficar falsa, ele repete para sempre e o programa trava."},
+ elseLugar:{t:"O else vem depois do if",p:"O else é o “caso contrário” de um if. Ele fica logo abaixo do if, no mesmo recuo, nunca dentro dele."},
+ cedo:{t:"Saiu cedo demais",p:"return e break encerram na hora. O que vem depois deles, no mesmo bloco, nunca roda. E se estiverem no lugar errado, encerram antes de terminar o trabalho."},
+ paren:{t:"Faltaram os parênteses",p:"Os parênteses são o botão de ligar. Sem eles você só falou o nome da função, e nada acontece."},
+ param:{t:"Parâmetros diferentes",p:"Parâmetros são as entradas da função: os nomes que recebem os valores de quem chama. Se o nome muda, o código lá dentro procura um nome que não existe."},
+ printRet:{t:"print não é return",p:"print só mostra na tela, e o valor se perde. return entrega o valor de volta, para quem chamou poder guardar e usar."},
+ ouE:{t:"and ou or",p:"and exige as duas condições verdadeiras. or aceita só uma. No login, or deixaria entrar quem acertou só o usuário: falha de segurança."},
+ chave:{t:"Dicionário usa colchetes",p:"No dicionário, o valor se pega pela etiqueta, entre colchetes e com aspas: usuario[\"nome\"]. O ponto é para objetos de classe: camisa.preco."},
+ self:{t:"Faltou o self",p:"Dentro de um método, o que pertence ao objeto se lê e se guarda com self. na frente. Sem ele, o Python procura uma variável comum, que ali não existe ou some no fim do método."},
+ excE:{t:"Erro com nome errado",p:"O except só pega o tipo de erro que você nomear. Se o erro que acontece é outro, ele passa direto e o programa cai do mesmo jeito. E except sem nome esconde até erros que você não esperava."},
+ assertE:{t:"O teste espera o valor errado",p:"Um assert afirma: “isto tem que dar aquilo”. Se o valor esperado está errado, o teste falha com o código certo, ou pior, passa com o código errado."}
+};
+const X=(k,o,f,py)=>({k,o,f,py});
+/* ---------- verificadores reutilizáveis ---------- */
+function get(t,name,from=root){const ns=find(t,()=>1,from),ex=ns.find(n=>n.name===name);if(ex)return ex;
+ const ci=ns.find(n=>lc(n.name)===lc(name));if(ci)return X("maiusc",`Você escreveu ${ci.name}, mas o nome pedido é ${name}.`,`Troque para ${name}, com as letras iguais.`,`NameError: name '${name}' is not defined`);
+ return X("falta",`Ainda não tem a peça ${T[t].n} com o nome ${name}.`,`Coloque a peça ${T[t].n} e troque o nome para ${name}.`)}
+const where=par=>par.t==="prog"?"no Programa":"dentro de "+lineText(par).replace(/:$/,"");
+function pr(par,want){const ps=kid(par,"prt"),w=nos(want),ok=ps.find(n=>nos(n.txt)===w);if(ok)return ok;
+ const fora=find("prt",n=>nos(n.txt)===w).find(n=>!ps.includes(n));
+ if(fora)return X("lugar",`O print(${want}) está no lugar errado.`,`Ele precisa ficar ${where(par)}. Apague (×) e coloque de novo no espaço certo.`);
+ const p=ps[0];if(!p)return X("falta",`Falta um print ${where(par)}.`,`Coloque a peça print ${where(par)} e escreva: print(${want})`);
+ const g=nos(p.txt),qw=/^f?"/.test(w),qg=/^f?"/.test(g);
+ if(!qw&&qg)return X("aspasSobra",`Você escreveu print(${p.txt}), com aspas.`,`Apague as aspas: print(${want})`);
+ if(qw&&!qg)return X("aspas",`O texto ${p.txt} está sem aspas.`,`Escreva entre aspas: print(${want})`,`NameError: name '${String(p.txt).trim().split(/[^\wÀ-ú]/)[0]}' is not defined`);
+ if(/^f"/.test(w)&&!/^f"/.test(g)&&g===w.slice(1))return X("fstr","Faltou o f antes das aspas.",`Escreva a letra f colada nas aspas: print(${want})`,g.replace(/^"|"$/g,"")+"   ← aparece assim, com as chaves, sem o valor");
+ return X("valor",`O print está como print(${p.txt}).`,`Ele deve ser print(${want}).`)}
+const SNG=/(^|[^=!<>])=([^=]|$)/;
+function cd(n,want,field="cond"){const g=nos(n[field]),w=nos(want);if(g===w)return null;const line=lineText(n);
+ if(/=>|=</.test(g))return X("sinal",`Na linha ${line}, o sinal está invertido.`,`Escreva o sinal na ordem certa: ${want}`,"SyntaxError: invalid syntax");
+ if(SNG.test(g)&&!SNG.test(w))return X("igual",`Na linha ${line} tem um = só.`,`Para comparar, use dois: ${want}`,"SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?");
+ if(/\.\w/.test(g)&&g.replace(/\.(\w+)/g,'["$1"]')===w)return X("chave","Você usou ponto para ler o dicionário.",`Use colchetes e aspas: ${want}`,"AttributeError: 'dict' object has no attribute ...");
+ const s=x=>x.replace(/>=/g,">").replace(/<=/g,"<");
+ if(s(g)===s(w))return X("fronteira",`A condição está ${n[field]}, mas o pedido é ${want}.`,`Troque para ${want}. Pense no valor exatamente igual ao limite: ele deve entrar ou não?`);
+ return X("cond",`A condição está ${String(n[field]).trim()||"vazia"}.`,`Ela deve ser: ${want}`)}
+function elsOf(par,d,t="els"){const e=nextOf(par,d);if(e&&e.t===t)return e;
+ if(find(t,()=>1,d).length)return X("elseLugar",`O ${T[t].n} ficou dentro do if.`,"Apague (×) e coloque de novo no espaço logo abaixo da caixa do if, fora dela.","SyntaxError: invalid syntax");
+ return X("falta",`Falta o ${t==="els"?"Senão (else)":t==="eli"?"Senão se (elif)":"except"} logo depois de ${lineText(d).replace(/:$/,"")}.`,`Coloque a peça ${T[t].n} no espaço logo abaixo dessa caixa, no mesmo nível.`)}
+function rt(par,want){const rs=kid(par,"ret"),w=nos(want),r=rs.find(n=>nos(n.val)===w);if(r)return r;
+ if(rs[0])return X(/^"/.test(w)&&!/"/.test(nos(rs[0].val))?"aspas":"valor",`Está return ${rs[0].val}.`,`Deve ser return ${want}.`);
+ if(kid(par,"prt").length)return X("printRet","Você usou print onde era para devolver o valor.",`Troque o print por return ${want}.`);
+ return X("falta",`Falta return ${want} ${where(par)}.`,`Coloque a peça return ${where(par)} e escreva ${want}.`)}
+function fr(r,it,lst){if(r.item===it&&r.iter===lst)return null;
+ if(r.item===lst&&r.iter===it)return X("valor","Os dois nomes do for estão trocados.",`Primeiro vem o nome de cada item, depois a lista: for ${it} in ${lst}`);
+ return X("valor",`A linha está for ${r.item} in ${r.iter}.`,`Ela deve ser: for ${it} in ${lst}`)}
+function needTop(t,what,fix){const n=top(t);if(n)return n;const any=find(t)[0];
+ return any?X("lugar",`${what} está dentro de outra peça.`,"Ela precisa ficar direto no Programa. Apague (×) e coloque de novo no último espaço do Programa."):X("falta",`Ainda não tem ${what.toLowerCase()} no Programa.`,fix||`Coloque a peça no Programa.`)}
+function inside(par,t,what,parWhat){const n=kid(par,t)[0];if(n)return n;
+ if(find(t).length)return X("lugar",`${what} ficou fora ${parWhat}.`,`Ela precisa ficar dentro da caixa ${parWhat}. Apague (×) e coloque de novo no espaço de dentro.`);
+ return X("falta",`Falta ${what.toLowerCase()} dentro ${parWhat}.`,`Coloque a peça no espaço de dentro da caixa ${parWhat}.`)}
+function vEq(n,want,label){const g=nos(n.val);if(g===nos(want))return null;
+ if(!/"/.test(nos(want))&&/"/.test(g)&&g.replace(/"/g,"")===nos(want))return X("tipo",`${label} está com aspas: virou texto.`,`Apague as aspas: ${label} = ${want}`);
+ if(/\d,\d/.test(g)&&g.replace(",",".")===nos(want))return X("decimal",`Você usou vírgula: ${n.val}.`,`Troque a vírgula por ponto: ${want}`,`${label} vira (${n.val.trim().replace(/\s*,\s*/,", ")}): dois números, não um. Nenhum erro aparece.`);
+ return X(/x/.test(g)&&nos(want).includes("*")?"conta":"valor",`${label} está = ${String(n.val).trim()||"vazio"}.`,`Deve ser ${label} = ${want}`)}
+function chkMul(q){const a=get("var","quantidade");if(a.o)return a;let e=vEq(a,String(q),"quantidade");if(e)return e;
+ const t=get("var","total");if(t.o)return t;const g=nos(t.val);if(g!=="preco*quantidade"&&g!=="quantidade*preco")return vEq(t,"preco * quantidade","total");
+ return at(root,t)<at(root,a)?X("ordem","total está antes de quantidade.","Apague total (×) e coloque de novo, embaixo de quantidade.","NameError: name 'quantidade' is not defined"):null}
+function chkAcc(o){const t=root.ch.find(n=>n.t==="var"&&n.name===o.acc);if(!t)return X("falta",`Falta ${o.acc} = 0 no Programa, antes do for.`,`Coloque uma Variável ${o.acc} com valor 0 no Programa.`);
+ let e=vEq(t,"0",o.acc);if(e)return e;
+ const r=top("rep");if(!r)return X("falta","Falta a Repetição.",`Coloque a peça Repetição no Programa: for ${o.it} in ${o.lst}`);
+ if(at(root,t)>at(root,r))return X("ordem",`${o.acc} = 0 está depois do for.`,"Coloque antes do for, para a caixa existir quando ele começar.",`NameError: name '${o.acc}' is not defined`);
+ e=fr(r,o.it,o.lst);if(e)return e;let par=r;
+ if(o.cond){const d=inside(r,"dec","A Decisão","do for");if(d.o)return d;e=cd(d,o.cond);if(e)return e;par=d}
+ const a=kid(par,"var",n=>n.name===o.acc)[0],pw=o.cond?"do if":"do for";
+ if(!a)return find("var",n=>n.name===o.acc,r).length?X("lugar",`${o.acc} = ${o.add} não está dentro ${pw}.`,`Coloque essa Variável dentro da caixa ${pw}.`):X("falta",`Falta ${o.acc} = ${o.add} dentro ${pw}.`,`Coloque uma Variável ${o.acc} dentro da caixa ${pw}, com valor ${o.add}.`);
+ const g=nos(a.val),w=nos(o.add),sw=w.split("+").reverse().join("+");
+ if(g!==w&&g!==sw)return X(g.includes(nos(o.acc))?"valor":"acum",`Está ${o.acc} = ${a.val}.`,`Use ${o.acc} = ${o.add}.`);
+ if(find("prt",()=>1,r).length)return X("dentro","O print está dentro do for.",`Coloque print(${o.acc}) depois do for, fora da caixa. Dentro, ele mostraria o valor a cada volta.`);
+ const p=pr(root,o.acc);if(p.o)return p;
+ return at(root,p)<at(root,r)?X("ordem","O print está antes do for.","Coloque depois do for: antes dele, o valor ainda é 0."):null}
+function chkIf(par,cond,msg){const d=par===root?needTop("dec","A Decisão"):inside(par,"dec","A Decisão",par.t==="rep"?"do for":"da função");if(d.o)return d;const e=cd(d,cond);if(e)return e;const p=pr(d,msg);return p.o?p:d}
+function chkFun(name,p){const f=get("fun",name);if(f.o)return f;if(nos(f.p)!==nos(p))return X("param",`A função recebe (${f.p}).`,`Os parâmetros devem ser: ${p||"nenhum, deixe vazio"}.`);return f}
+
+/* ---------- módulos e lições ---------- */
+const M=[["Variáveis","#f26b38"],["Decisões","#2f6fd6"],["Listas","#0e9aa7"],["Repetições","#d99a00"],["Dicionários","#0f766e"],["Funções","#8a5cd1"],["Erros","#c026d3"],["Testes","#15803d"],["Objetos","#d6455d"],["Projeto real","#151821"]];
+const prodCls=()=>Cl("Produto",[Me("__init__","nome, preco",[At("nome","nome"),At("preco","preco")])]);
+const contaBase=()=>Cl("Conta",[Me("__init__","saldo",[At("saldo","saldo")])]);
+const contaDep=()=>{const c=contaBase();c.ch.push(Me("depositar","valor",[At("saldo","self.saldo + valor")]));return c};
+const PEDS='{"id": 1, "total": 80}, {"id": 2, "total": 250}, {"id": 3, "total": 100}';
+const USRS='{"nome": "Ana", "ativo": True}, {"nome": "Bia", "ativo": False}, {"nome": "Caio", "ativo": True}';
+const L=[
+/* 0 Variáveis */
+{id:"var1",m:0,sk:"log",t:"Guardar um preço",ctx:"Loja virtual: o sistema precisa lembrar o preço de um fone de ouvido.",d:'Crie uma <b>Variável</b> chamada <code>preco</code> com o valor <code>49.90</code>.',h:"Peça Variável no Programa. Troque total por preco e 0 por 49.90. Número vai sem aspas, e o decimal usa ponto.",s:()=>P(),
+ c:()=>{const v=get("var","preco");if(v.o)return v;return nos(v.val)==="49.9"?null:vEq(v,"49.90","preco")},
+ ok:["O sinal = quer dizer “guarde”. preco = 49.90 se lê: guarde 49.90 na caixa preco.","Todo sistema começa guardando dados assim: preço, nome do cliente, quantidade."],z:()=>P(V("preco","49.90"))},
+{id:"var2",m:0,sk:"log",t:"Calcular o total",ctx:"Carrinho: o cliente colocou 3 fones no carrinho.",d:'Crie <code>quantidade = 3</code> e, embaixo, <code>total = preco * quantidade</code>.',h:"Duas peças Variável no Programa, nesta ordem. Multiplicar em Python é com asterisco: *.",s:()=>P(V("preco","49.90")),
+ c:()=>chkMul(3),ok:["O Python faz a conta da direita primeiro (49.90 × 3) e guarda o resultado, 149.7, na caixa total.","Total de carrinho, imposto e frete são exatamente isso: variáveis combinadas com contas."],z:()=>P(V("preco","49.90"),V("quantidade","3"),V("total","preco * quantidade"))},
+{id:"var3",m:0,sk:"log",t:"Mostrar para o cliente",ctx:"Carrinho: a tela precisa mostrar o total com o texto “Total: R$”.",d:'Coloque <code>print(f"Total: R$ {total}")</code> no fim do Programa.',h:"Peça print. Escreva a letra f colada antes das aspas, e o nome da variável entre chaves: {total}.",s:()=>P(V("preco","49.90"),V("quantidade","3"),V("total","preco * quantidade")),
+ c:()=>{const p=root.ch.find(n=>n.t==="prt");if(!p)return X("falta","Ainda não tem print no Programa.","Coloque a peça print no fim do Programa.");const g=nos(p.txt);
+  if(!g.includes("{total}"))return g.includes("total")&&!g.includes("{")?X("chaves","A variável total está sem chaves.","Dentro do texto, a variável vai entre chaves: {total}","Total: R$ total   ← aparece a palavra, não o número"):X("valor",`O print está como print(${p.txt}).`,'Escreva print(f"Total: R$ {total}")');
+  return /^f"/.test(g)?null:X("fstr","Faltou o f antes das aspas.",'Escreva a letra f colada nas aspas: f"Total: R$ {total}"',"Total: R$ {total}   ← aparece assim, com as chaves, sem o número")},
+ ok:["Na tela aparece Total: R$ 149.7. Com o f antes das aspas, tudo que está entre { } é trocado pelo valor guardado.","Mensagens, e-mails e registros de log são montados com f-strings o dia inteiro."],z:()=>P(V("preco","49.90"),V("quantidade","3"),V("total","preco * quantidade"),Pr('f"Total: R$ {total}"'))},
+{id:"var4",m:0,sk:"log",t:"Consertar o bug do estoque",ctx:"Bug reportado: o sistema de estoque trava quando soma a reposição.",d:'O estoque foi guardado como <code>"10"</code>, com aspas. Conserte para que seja o número <code>10</code>.',h:"Toque no valor de estoque e apague as duas aspas.",s:()=>P(V("estoque",'"10"'),V("novo_estoque","estoque + 5")),
+ c:()=>{const e=get("var","estoque");if(e.o)return e;if(/"/.test(nos(e.val)))return X("tipo",'estoque ainda está "10", com aspas: é um texto.',"Apague as aspas: estoque = 10",'TypeError: can only concatenate str (not "int") to str');const x=vEq(e,"10","estoque");if(x)return x;return top("var",n=>n.name==="novo_estoque")?null:X("falta","A linha novo_estoque sumiu.","Toque em Recomeçar.")},
+ ok:['Agora novo_estoque vale 15. Antes, o Python tentava juntar o texto "10" com o número 5 e travava com TypeError.','Dados que chegam de formulários e planilhas vêm como texto. Converter com int("10") ou float("9.90") é tarefa diária, e esse é um dos erros mais comuns.'],z:()=>P(V("estoque","10"),V("novo_estoque","estoque + 5"))},
+/* 1 Decisões */
+{id:"dec1",m:1,sk:"dec",t:"Idade mínima",ctx:"App de cadastro: só maiores de 18 anos podem criar conta.",d:'Coloque uma <b>Decisão</b> <code>if idade >= 18:</code> e, dentro dela, <code>print("Cadastro liberado")</code>.',h:"A Decisão vai no Programa, abaixo da idade. O print vai dentro da caixa azul. >= quer dizer maior ou igual.",s:()=>P(V("idade","20")),
+ c:()=>{const d=chkIf(root,"idade >= 18",'"Cadastro liberado"');return d.o?d:null},
+ ok:["idade >= 18 vira uma resposta: True (verdade) ou False (falso). Com 20, dá True e o print roda.","Idade mínima, limite de crédito, frete grátis: toda regra de negócio começa com um if."],z:()=>P(V("idade","20"),D("idade >= 18",[Pr('"Cadastro liberado"')]))},
+{id:"dec2",m:1,sk:"dec",t:"O caminho do não",ctx:"Cadastro: quem tem menos de 18 precisa ver uma mensagem, não uma tela em branco.",d:'Logo abaixo do if, coloque um <b>Senão</b> (else) com <code>print("Cadastro negado")</code> dentro.',h:"O Senão vai no espaço do Programa logo abaixo da caixa azul, fora dela. Depois coloque o print dentro do Senão.",s:()=>P(V("idade","15"),D("idade >= 18",[Pr('"Cadastro liberado"')])),
+ c:()=>{const d=top("dec");if(!d)return X("falta","A decisão sumiu.","Toque em Recomeçar.");const e=elsOf(root,d);if(e.o)return e;const p=pr(e,'"Cadastro negado"');return p.o?p:null},
+ ok:["Com idade 15, o if dá False: o Python pula o bloco dele e entra no else. Aparece Cadastro negado. Sempre roda um dos dois, nunca os dois.","Todo sistema tem o caminho do erro: “acesso negado”, “sem estoque”, “cartão recusado”. Esquecer dele é bug."],z:()=>P(V("idade","15"),D("idade >= 18",[Pr('"Cadastro liberado"')]),El([Pr('"Cadastro negado"')]))},
+{id:"dec3",m:1,sk:"dec",t:"Faixas de frete",ctx:"E-commerce: frete grátis a partir de R$ 200, R$ 10 a partir de R$ 100, senão R$ 25.",d:'<code>if total >= 200:</code> com <code>frete = 0</code> dentro; <code>elif total >= 100:</code> com <code>frete = 10</code>; <code>else:</code> com <code>frete = 25</code>.',h:"Três caixas no Programa, uma embaixo da outra: Decisão, Senão se, Senão. Dentro de cada uma, uma Variável frete.",s:()=>P(V("total","150")),
+ c:()=>{const d=needTop("dec","A Decisão");if(d.o)return d;let e=cd(d,"total >= 200");if(e)return e;
+  const fv=(par,val,lab)=>{const f=kid(par,"var",n=>n.name==="frete")[0];if(!f)return X("falta",`Dentro do ${lab} falta frete = ${val}.`,`Coloque uma Variável frete com valor ${val} dentro da caixa do ${lab}.`);return vEq(f,val,"frete")};
+  e=fv(d,"0","if");if(e)return e;const f=elsOf(root,d,"eli");if(f.o)return f;e=cd(f,"total >= 100");if(e)return e;e=fv(f,"10","elif");if(e)return e;const g=elsOf(root,f);if(g.o)return g;return fv(g,"25","else")},
+ ok:["Com total 150: a primeira pergunta (>= 200) dá falso; a segunda (>= 100) dá verdade, então frete vira 10 e o else é pulado. O Python para na primeira resposta verdadeira.","A ordem importa: se a pergunta >= 100 viesse primeiro, quem gastou R$ 300 pagaria frete. Faixas de preço, de desconto e níveis de cliente funcionam assim."],z:()=>P(V("total","150"),D("total >= 200",[V("frete","0")]),Ei("total >= 100",[V("frete","10")]),El([V("frete","25")]))},
+{id:"dec4",m:1,sk:"dec",t:"Login com duas condições",ctx:"Login: só entra se o usuário existir e a senha estiver certa.",d:'<code>if usuario_ok and senha_ok:</code> com <code>print("Bem-vindo")</code>; abaixo, um else com <code>print("Usuário ou senha inválidos")</code>.',h:"and fica entre as duas variáveis, com espaços. O else vai logo abaixo da caixa do if.",s:()=>P(V("usuario_ok","True"),V("senha_ok","False")),
+ c:()=>{const d=needTop("dec","A Decisão");if(d.o)return d;if(/okor/.test(nos(d.cond)))return X("ouE","Você usou or.","Troque por and: as duas coisas precisam ser verdade.");const e=cd(d,"usuario_ok and senha_ok");if(e)return e;let p=pr(d,'"Bem-vindo"');if(p.o)return p;const l=elsOf(root,d);if(l.o)return l;p=pr(l,'"Usuário ou senha inválidos"');return p.o?p:null},
+ ok:["Com senha_ok = False, o and dá False e aparece a mensagem de erro, mesmo com o usuário certo.","A mensagem genérica “usuário ou senha inválidos” é proposital: dizer qual dos dois errou ajuda quem tenta invadir."],z:()=>P(V("usuario_ok","True"),V("senha_ok","False"),D("usuario_ok and senha_ok",[Pr('"Bem-vindo"')]),El([Pr('"Usuário ou senha inválidos"')]))},
+{id:"dec5",m:1,sk:"dec",t:"Consertar o cupom",ctx:"Bug reportado: o cupom PROMO10 nunca dá desconto, e o programa nem abre.",d:'A condição está com um <code>=</code> só. Conserte para comparar: <code>cupom == "PROMO10"</code>.',h:"Toque na condição do if e acrescente um segundo sinal de igual.",s:()=>P(V("cupom",'"PROMO10"'),D('cupom = "PROMO10"',[Pr('"Desconto aplicado"')])),
+ c:()=>{const d=top("dec");if(!d)return X("falta","A decisão sumiu.","Toque em Recomeçar.");return cd(d,'cupom == "PROMO10"')},
+ ok:["Com ==, o Python pergunta “cupom é igual a PROMO10?” e responde True. Com um = só, ele nem começa: dá SyntaxError.","Leia sempre a mensagem de erro inteira. Ela diz o arquivo, a linha e o tipo do problema. Quem lê o erro conserta em minutos."],z:()=>P(V("cupom",'"PROMO10"'),D('cupom == "PROMO10"',[Pr('"Desconto aplicado"')]))},
+/* 2 Listas */
+{id:"est1",m:2,sk:"est",t:"Lista de inscritos",ctx:"Newsletter: guardar os e-mails de quem se inscreveu.",d:'Crie a <b>Lista</b> <code>emails</code> com <code>"ana@email.com", "bia@email.com", "caio@email.com"</code>.',h:"Peça Lista. Itens separados por vírgula, cada e-mail entre aspas.",s:()=>P(),
+ c:()=>{const l=get("lis","emails");if(l.o)return l;const it=String(l.items).split(",").map(s=>s.trim()).filter(Boolean);
+  if(it.some(i=>!/^(["']).*\1$/.test(i)))return X("aspas","Algum e-mail está sem aspas.","Cada e-mail é um texto: coloque cada um entre aspas.","SyntaxError: invalid syntax");
+  if(it.length<3)return X("valor",`A lista tem ${it.length} item(ns).`,"Coloque os três e-mails, separados por vírgula.");return it.every(i=>i.includes("@"))?null:X("valor","Algum item não parece um e-mail.","Use os três e-mails pedidos, com @.")},
+ ok:["A lista guarda vários valores em ordem, numa variável só. A contagem começa no 0: emails[0] é o da Ana, emails[2] é o do Caio.","Listas estão em todo lugar: resultados de busca, itens do carrinho, linhas de uma planilha."],z:()=>P(Li("emails",'"ana@email.com", "bia@email.com", "caio@email.com"'))},
+{id:"est2",m:2,sk:"est",t:"Chegou mais um",ctx:"Newsletter: a Dani acabou de se inscrever.",d:'Use uma <b>Chamada</b> para adicionar: <code>emails.append("dani@email.com")</code>.',h:"Peça Chamada no Programa, abaixo da lista. Primeiro o nome da lista, depois .append e o e-mail entre aspas nos parênteses.",s:()=>P(Li("emails",'"ana@email.com", "bia@email.com", "caio@email.com"')),
+ c:()=>{const k=needTop("cal","A Chamada");if(k.o)return k;const g=nos(k.expr);if(g==='emails.append("dani@email.com")')return null;
+  if(!g.includes("("))return X("paren","Faltaram os parênteses.",'Escreva emails.append("dani@email.com")');
+  if(!g.startsWith("emails."))return X("valor",`Está ${k.expr}.`,'A chamada precisa dizer em qual lista: emails.append("dani@email.com")',g.startsWith("append")?"NameError: name 'append' is not defined":"");
+  if(g.includes("dani@")&&!g.includes('"dani'))return X("aspas","O e-mail está sem aspas.",'Coloque entre aspas: emails.append("dani@email.com")',"SyntaxError: invalid syntax");
+  return X("valor",`Está ${k.expr}.`,'Deve ser emails.append("dani@email.com")')},
+ ok:["append coloca o item no fim da lista. Agora len(emails) dá 4.","Montar listas aos poucos com append é rotina: juntar resultados, erros encontrados, itens válidos."],z:()=>P(Li("emails",'"ana@email.com", "bia@email.com", "caio@email.com"'),C('emails.append("dani@email.com")'))},
+/* 3 Repetições */
+{id:"rep1",m:3,sk:"rep",t:"Um e-mail para cada",ctx:"Newsletter: mandar a mensagem para cada inscrito.",d:'<code>for email in emails:</code> com <code>print(f"Enviando para {email}")</code> dentro.',h:"Peça Repetição: troque item por email e itens por emails. O print vai dentro, com f antes das aspas.",s:()=>P(Li("emails",'"ana@email.com", "bia@email.com", "caio@email.com"')),
+ c:()=>{const r=needTop("rep","A Repetição");if(r.o)return r;const e=fr(r,"email","emails");if(e)return e;const p=pr(r,'f"Enviando para {email}"');return p.o?p:null},
+ ok:["O for dá uma volta por item. Na 1ª, email vale o da Ana; na 2ª, o da Bia; na 3ª, o do Caio. Quando a lista acaba, ele para sozinho.","“Para cada item, faça algo” é o padrão mais usado na programação: enviar e-mails, processar pedidos, testar cada linha de um arquivo."],z:()=>P(Li("emails",'"ana@email.com", "bia@email.com", "caio@email.com"'),Fo("email","emails",[Pr('f"Enviando para {email}"')]))},
+{id:"rep2",m:3,sk:"rep",t:"Procurar no estoque",ctx:"Estoque: o atendimento quer saber se tem mouse.",d:'<code>for item in estoque:</code>; dentro, <code>if item == "mouse":</code> com <code>print("Mouse disponível")</code>.',h:"A Decisão vai dentro da caixa do for, e o print dentro da Decisão. Comparar é com ==.",s:()=>P(Li("estoque",'"teclado", "mouse", "monitor"')),
+ c:()=>{const r=needTop("rep","A Repetição");if(r.o)return r;const e=fr(r,"item","estoque");if(e)return e;const d=chkIf(r,'item == "mouse"','"Mouse disponível"');return d.o?d:null},
+ ok:["A pergunta é feita 3 vezes, uma por item. Só na 2ª volta a resposta é True.","Percorrer e testar cada item é como um sistema procura um usuário, filtra produtos ou acha um e-mail."],z:()=>P(Li("estoque",'"teclado", "mouse", "monitor"'),Fo("item","estoque",[D('item == "mouse"',[Pr('"Mouse disponível"')])]))},
+{id:"rep3",m:3,sk:"rep",t:"Somar o carrinho",ctx:"Checkout: somar os preços de todos os itens do carrinho.",d:'<code>total = 0</code>; depois <code>for preco in precos:</code> com <code>total = total + preco</code> dentro; depois do for, <code>print(total)</code>.',h:"Ordem no Programa: lista, total = 0, repetição, print. O print fica fora do for, embaixo dele.",s:()=>P(Li("precos","49.9, 120, 15.5")),
+ c:()=>chkAcc({acc:"total",it:"preco",lst:"precos",add:"total + preco"}),
+ ok:["Resultado: 185.4. Volta a volta: 0 → 49.9 → 169.9 → 185.4.","Esse padrão se chama acumulador: faz o total do carrinho, a soma de vendas do mês, a média de notas."],z:()=>P(Li("precos","49.9, 120, 15.5"),V("total","0"),Fo("preco","precos",[V("total","total + preco")]),Pr("total"))},
+{id:"rep4",m:3,sk:"rep",t:"Tentar de novo",ctx:"Integração: se o servidor não responder, tentar de novo até 3 vezes.",d:'<code>while tentativas < 3:</code> com <code>print("Tentando conectar...")</code> e <code>tentativas = tentativas + 1</code> dentro.',h:"Peça Enquanto. Dentro dela, duas peças: o print e uma Variável tentativas com valor tentativas + 1.",s:()=>P(V("tentativas","0")),
+ c:()=>{const w=needTop("whl","A peça Enquanto");if(w.o)return w;let e=cd(w,"tentativas < 3");if(e)return e;const p=pr(w,'"Tentando conectar..."');if(p.o)return p;const a=kid(w,"var",n=>n.name==="tentativas")[0];
+  if(!a)return X("infinito","Nada dentro do while muda tentativas.","Coloque dentro dele a Variável tentativas com valor tentativas + 1.","(nenhuma mensagem: o programa fica repetindo para sempre e trava)");
+  if(nos(a.val)==="tentativas-1")return X("infinito","Você está diminuindo: tentativas nunca chega a 3.","Use tentativas = tentativas + 1.","(nenhuma mensagem: o programa fica repetindo para sempre e trava)");return vEq(a,"tentativas + 1","tentativas")},
+ ok:['Aparece "Tentando conectar..." 3 vezes. Quando tentativas chega a 3, a pergunta tentativas < 3 dá False e o while para.',"O while é para quando você não sabe quantas voltas vai dar: tentar de novo, esperar uma resposta, ler até o arquivo acabar."],z:()=>P(V("tentativas","0"),W("tentativas < 3",[Pr('"Tentando conectar..."'),V("tentativas","tentativas + 1")]))},
+{id:"rep5",m:3,sk:"rep",t:"Parar quando achar",ctx:"Suporte: achar o pedido 42 numa lista enorme, sem olhar o resto à toa.",d:'<code>for numero in pedidos:</code>; dentro, <code>if numero == 42:</code> com <code>print("Achei o pedido 42")</code> e <code>break</code>.',h:"O break vai dentro do if, embaixo do print.",s:()=>P(Li("pedidos","17, 42, 88, 103")),
+ c:()=>{const r=needTop("rep","A Repetição");if(r.o)return r;const e=fr(r,"numero","pedidos");if(e)return e;const d=chkIf(r,"numero == 42",'"Achei o pedido 42"');if(d.o)return d;const b=kid(d,"brk")[0];
+  if(!b)return find("brk").length?X("lugar","O break está fora do if.","Coloque o break dentro do if. Fora dele, o for pararia já na primeira volta, antes de achar."):X("falta","Falta o break dentro do if.","Coloque a peça break dentro do if, embaixo do print.");
+  return at(d,b)<at(d,kid(d,"prt")[0])?X("cedo","O break está antes do print.","Coloque o break por último: depois dele, nada no bloco roda."):null},
+ ok:["O for olha o 17, depois o 42, acha, mostra a mensagem e para. O 88 e o 103 nem são olhados.","Com milhões de registros, parar assim que acha economiza tempo de verdade."],z:()=>P(Li("pedidos","17, 42, 88, 103"),Fo("numero","pedidos",[D("numero == 42",[Pr('"Achei o pedido 42"'),Bk()])]))},
+/* 4 Dicionários */
+{id:"est3",m:4,sk:"est",t:"A ficha do usuário",ctx:"API de usuários: cada usuário chega como uma ficha com etiquetas.",d:'Crie o <b>Dicionário</b> <code>usuario</code> com <code>"nome": "Ana", "idade": 28, "ativo": True</code>.',h:'Peça Dicionário. Cada par é chave: valor, separados por vírgula. As chaves vão entre aspas; True vai sem aspas e com T maiúsculo.',s:()=>P(),
+ c:()=>{const u=get("dic","usuario");if(u.o)return u;const raw=String(u.items),g=nos(raw);
+  if(/\btrue\b/.test(raw))return X("maiusc","Você escreveu true com t minúsculo.","Em Python é True, com T maiúsculo.","NameError: name 'true' is not defined");
+  if(/:\s*["']True["']/.test(raw))return X("tipo","True está entre aspas.","True e False vão sem aspas: são verdadeiro e falso, não texto.");
+  if(/(^|,)\s*(nome|idade|ativo)\s*:/.test(raw))return X("aspas","Alguma chave está sem aspas.",'As chaves também são texto: "nome": "Ana"',"NameError: name 'nome' is not defined");
+  const miss=['"nome":"ana"','"idade":28','"ativo":true'].find(x=>!g.includes(x));return miss?X("valor",`Não achei o par ${miss.replace(":",": ")}.`,'Os três pares são: "nome": "Ana", "idade": 28, "ativo": True'):null},
+ ok:['Cada valor tem uma etiqueta, a chave. Diferente da lista, você não pega pela posição, pega pelo nome: usuario["idade"] dá 28.',"É exatamente o formato do JSON, que é como quase toda API manda dados. Quem domina dicionário entende API."],z:()=>P(Di("usuario",'"nome": "Ana", "idade": 28, "ativo": True'))},
+{id:"est4",m:4,sk:"est",t:"Ler um campo",ctx:"Tela de perfil: mostrar o nome do usuário que veio da API.",d:'Coloque <code>print(usuario["nome"])</code>.',h:"Nome do dicionário, colchetes, e a chave entre aspas dentro deles.",s:()=>P(Di("usuario",'"nome": "Ana", "idade": 28, "ativo": True')),
+ c:()=>{const p=needTop("prt","O print");if(p.o)return p;const g=nos(p.txt);if(g==='usuario["nome"]')return null;
+  if(g==="usuario.nome")return X("chave","Você usou usuario.nome, com ponto.",'No dicionário é com colchetes e aspas: usuario["nome"]',"AttributeError: 'dict' object has no attribute 'nome'");
+  if(g==="usuario[nome]")return X("aspas","A chave nome está sem aspas.",'Escreva usuario["nome"]',"NameError: name 'nome' is not defined");
+  const k=g.match(/^usuario\["(.+)"\]$/);if(k)return X("valor",`A chave usada é "${k[1]}".`,'A chave do nome é "nome": usuario["nome"]',`KeyError: '${k[1]}'`);return X("valor",`O print está como print(${p.txt}).`,'Escreva print(usuario["nome"])')},
+ ok:['Aparece Ana. Colchetes são para dicionários (usuario["nome"]); ponto é para objetos de classe (camisa.preco). Misturar os dois é um erro muito comum.','Ler campos de uma resposta de API é exatamente isso, às vezes em camadas: resposta["dados"]["email"].'],z:()=>P(Di("usuario",'"nome": "Ana", "idade": 28, "ativo": True'),Pr('usuario["nome"]'))},
+{id:"est5",m:4,sk:"est",t:"Filtrar pedidos",ctx:"Relatório: listar o número dos pedidos de R$ 100 ou mais.",d:'<code>for pedido in pedidos:</code>; dentro, <code>if pedido["total"] >= 100:</code> com <code>print(pedido["id"])</code>.',h:"Cada pedido é um dicionário. Dentro do for, pedido vale um deles por vez, então pedido[\"total\"] pega o total daquele pedido.",s:()=>P(Li("pedidos",PEDS)),
+ c:()=>{const r=needTop("rep","A Repetição");if(r.o)return r;const e=fr(r,"pedido","pedidos");if(e)return e;const d=chkIf(r,'pedido["total"] >= 100','pedido["id"]');return d.o?d:null},
+ ok:["Aparecem 2 e 3. O pedido 3 entra porque 100 >= 100 é verdade: é a fronteira.","Uma API devolve uma lista de fichas e você filtra as que interessam. Isso é boa parte do dia de um dev back-end júnior."],z:()=>P(Li("pedidos",PEDS),Fo("pedido","pedidos",[D('pedido["total"] >= 100',[Pr('pedido["id"]')])]))},
+/* 5 Funções */
+{id:"fun1",m:5,sk:"fun",t:"Função de desconto",ctx:"Loja: o desconto é calculado em vários lugares. Vire isso uma função para escrever uma vez só.",d:'Crie a <b>Função</b> <code>aplicar_desconto</code> com os parâmetros <code>preco, pct</code> e, dentro, <code>return preco - preco * pct / 100</code>.',h:"Peça Função: nome no primeiro campo, parâmetros no segundo. Depois a peça return dentro dela.",s:()=>P(),
+ c:()=>{const f=chkFun("aplicar_desconto","preco, pct");if(f.o)return f;const r=kid(f,"ret")[0];if(!r)return rt(f,"preco - preco * pct / 100");
+  return["preco-preco*pct/100","preco*(1-pct/100)","preco-(preco*pct/100)","preco-preco*(pct/100)"].includes(nos(r.val))?null:X(nos(r.val).includes("x")?"conta":"valor",`Está return ${r.val}.`,"Deve ser return preco - preco * pct / 100")},
+ ok:["Agora aplicar_desconto(200, 10) devolve 180.0. Os parâmetros recebem os valores em ordem: preco = 200, pct = 10.","Se a regra do desconto mudar, você muda num lugar só. Código repetido é onde os bugs se escondem."],z:()=>P(F("aplicar_desconto","preco, pct",[R("preco - preco * pct / 100")]))},
+{id:"fun2",m:5,sk:"fun",t:"Validar e-mail",ctx:"Cadastro: recusar e-mail sem @ antes de salvar.",d:'Crie <code>email_valido(email)</code> com <code>return "@" in email</code> dentro.',h:"in pergunta “tem isto dentro?”. O @ vai entre aspas porque é um texto.",s:()=>P(),
+ c:()=>{const f=chkFun("email_valido","email");if(f.o)return f;const r=kid(f,"ret")[0];if(r&&nos(r.val)==="@inemail")return X("aspas","O @ está sem aspas.",'Escreva return "@" in email',"SyntaxError: invalid syntax");const x=rt(f,'"@" in email');return x.o?x:null},
+ ok:['email_valido("ana@email.com") dá True; email_valido("anaemail.com") dá False. O in já responde verdadeiro ou falso.',"Validar dados antes de salvar é o básico de todo cadastro. Uma validação real checa mais coisas, mas começa assim."],z:()=>P(F("email_valido","email",[R('"@" in email')]))},
+{id:"fun3",m:5,sk:"fun",t:"Força da senha",ctx:"Cadastro: avisar se a senha é fraca. Regra do time: 8 caracteres ou mais é forte.",d:'Crie <code>forca_senha(senha)</code>. Dentro: <code>if len(senha) >= 8:</code> com <code>return "forte"</code>; abaixo, um else com <code>return "fraca"</code>.',h:"O if e o else ficam os dois dentro da função, um embaixo do outro. len(senha) conta as letras.",s:()=>P(),
+ c:()=>{const f=chkFun("forca_senha","senha");if(f.o)return f;const d=inside(f,"dec","A Decisão","da função");if(d.o)return d;let e=cd(d,"len(senha) >= 8");if(e)return e;e=rt(d,'"forte"');if(e.o)return e;const l=elsOf(f,d);if(l.o)return l;e=rt(l,'"fraca"');return e.o?e:null},
+ ok:['forca_senha("abc") dá "fraca"; forca_senha("minhasenha123") dá "forte". Cada caminho termina num return, então a função sempre responde.',"Regras de senha, de CPF e de cupom viram funções pequenas assim, e cada uma ganha seus testes."],z:()=>P(F("forca_senha","senha",[D("len(senha) >= 8",[R('"forte"')]),El([R('"fraca"')])]))},
+{id:"fun4",m:5,sk:"fun",t:"E-mail já cadastrado?",ctx:"Cadastro: não deixar duas contas com o mesmo e-mail.",d:'Crie <code>ja_existe(emails, novo)</code>: <code>for e in emails:</code> com <code>if e == novo:</code> e <code>return True</code> dentro. Depois do for, ainda na função, <code>return False</code>.',h:"O return False vai no espaço da função, abaixo da caixa do for, e não dentro dele.",s:()=>P(),
+ c:()=>{const f=chkFun("ja_existe","emails, novo");if(f.o)return f;const r=inside(f,"rep","A Repetição","da função");if(r.o)return r;let e=fr(r,"e","emails");if(e)return e;const d=inside(r,"dec","A Decisão","do for");if(d.o)return d;e=cd(d,"e == novo");if(e)return e;e=rt(d,"True");if(e.o)return e;
+  if(find("ret",n=>nos(n.val)==="false",r).length)return X("cedo","O return False está dentro do for.","Coloque ele na função, abaixo da caixa do for. Dentro, a função desistiria já no primeiro e-mail diferente.");
+  const z=kid(f,"ret",n=>nos(n.val)==="false")[0];if(!z)return X("falta","Falta o return False depois do for.","Coloque a peça return no espaço da função, abaixo do for, com False.");return at(f,z)<at(f,r)?X("ordem","O return False está antes do for.","Coloque depois: antes, a função sairia sem nem procurar."):null},
+ ok:["O return True sai assim que acha. O return False só roda depois que o for olhou todos sem achar.","A posição de um return, um recuo para dentro ou para fora, muda o programa inteiro. É um bug clássico de revisão de código."],z:()=>P(F("ja_existe","emails, novo",[Fo("e","emails",[D("e == novo",[R("True")])]),R("False")]))},
+{id:"fun5",m:5,sk:"fun",t:"Usar a função",ctx:"Checkout: aplicar 10% de desconto num produto de R$ 200.",d:'Fora da função, crie <code>preco_final = aplicar_desconto(200, 10)</code> e, embaixo, <code>print(preco_final)</code>.',h:"Uma Variável e um print no Programa, abaixo da caixa da função.",s:()=>P(F("aplicar_desconto","preco, pct",[R("preco - preco * pct / 100")])),
+ c:()=>{const v=needTop("var","A variável preco_final");if(v.o)return v;if(v.name!=="preco_final")return X("nome",`A variável se chama ${v.name}.`,"Troque o nome para preco_final.");const g=nos(v.val);
+  if(g!=="aplicar_desconto(200,10)")return g==="aplicar_desconto"?X("paren","Faltaram os parênteses.","Escreva aplicar_desconto(200, 10)"):g==="aplicar_desconto(10,200)"?X("param","Os valores estão na ordem trocada.","A ordem segue os parâmetros: primeiro preco, depois pct. aplicar_desconto(200, 10)"):vEq(v,"aplicar_desconto(200, 10)","preco_final");
+  const p=pr(root,"preco_final");if(p.o)return p;return at(root,p)<at(root,v)?X("ordem","O print está antes de preco_final.","Coloque o print embaixo.","NameError: name 'preco_final' is not defined"):null},
+ ok:["Aparece 180.0. A função calculou, o return entregou o valor, e ele ficou guardado em preco_final.","Escrever a função é metade do trabalho; a outra metade é chamar nos lugares certos, com os valores na ordem certa."],z:()=>P(F("aplicar_desconto","preco, pct",[R("preco - preco * pct / 100")]),V("preco_final","aplicar_desconto(200, 10)"),Pr("preco_final"))},
+/* 6 Erros */
+{id:"err1",m:6,sk:"err",t:"Formulário à prova de erro",ctx:"Formulário: a idade chega como texto. Se a pessoa digitar letras, o site não pode cair.",d:'Monte <code>try:</code> com <code>idade = int(entrada)</code> dentro. Logo abaixo, <code>except ValueError:</code> com <code>print("Digite só números")</code>.',h:"Peça Tentar no Programa, com a Variável dentro. A peça Se der erro vai logo abaixo da caixa do try, fora dela.",s:()=>P(V("entrada",'"vinte"')),
+ c:()=>{const t=needTop("try","O Tentar (try)");if(t.o)return t;const v=kid(t,"var",n=>n.name==="idade")[0];if(!v)return X("falta","Dentro do try falta idade = int(entrada).","Coloque uma Variável idade dentro do try, com valor int(entrada).");let e=vEq(v,"int(entrada)","idade");if(e)return e;
+  const x=elsOf(root,t,"exc");if(x.o)return x;const er=String(x.err).trim();if(er!=="ValueError")return lc(er)==="valueerror"?X("maiusc",`Você escreveu ${er}.`,"O nome exato é ValueError."):X("excE",er?`O except está esperando ${er}.`:"O except está sem nome de erro.","Texto que não vira número dá ValueError: except ValueError:","ValueError: invalid literal for int() with base 10: 'vinte'");
+  const p=pr(x,'"Digite só números"');return p.o?p:null},
+ ok:['int("vinte") dá ValueError. Sem o try, o programa cairia. Com ele, o erro é pego e a pessoa vê uma mensagem clara.',"Entrada de usuário, arquivos e APIs falham o tempo todo. Tratar o erro certo, pelo nome, é o que separa um script de um sistema."],z:()=>P(V("entrada",'"vinte"'),Tr([V("idade","int(entrada)")]),Ex("ValueError",[Pr('"Digite só números"')]))},
+{id:"err2",m:6,sk:"err",t:"Média sem travar",ctx:"Painel de vendas: a média por pedido travava para vendedores sem nenhum pedido.",d:'Crie <code>media(total, qtd)</code>. Dentro: <code>try:</code> com <code>return total / qtd</code>; logo abaixo, <code>except ZeroDivisionError:</code> com <code>return 0</code>.',h:"O try e o except ficam os dois dentro da função, um embaixo do outro.",s:()=>P(),
+ c:()=>{const f=chkFun("media","total, qtd");if(f.o)return f;const t=inside(f,"try","O try","da função");if(t.o)return t;let e=rt(t,"total / qtd");if(e.o)return e;const x=elsOf(f,t,"exc");if(x.o)return x;
+  if(String(x.err).trim()!=="ZeroDivisionError")return X("excE",`O except está esperando ${String(x.err).trim()||"qualquer erro"}.`,"Divisão por zero dá ZeroDivisionError.","ZeroDivisionError: division by zero");e=rt(x,"0");return e.o?e:null},
+ ok:["media(30, 3) dá 10.0; media(30, 0) dá 0 em vez de travar o painel.","E se vier zero? E se vier vazio? Fazer essas perguntas antes de escrever o código evita metade dos bugs."],z:()=>P(F("media","total, qtd",[Tr([R("total / qtd")]),Ex("ZeroDivisionError",[R("0")])]))},
+{id:"err3",m:6,sk:"err",t:"Campo que não veio",ctx:"API de cadastro: às vezes a resposta chega sem o campo email.",d:'<code>try:</code> com <code>email = resposta["email"]</code>; abaixo, <code>except KeyError:</code> com <code>email = "não informado"</code>.',h:"Duas peças Variável email: uma dentro do try e outra dentro do except.",s:()=>P(Di("resposta",'"nome": "Bia"')),
+ c:()=>{const t=needTop("try","O Tentar (try)");if(t.o)return t;const v=kid(t,"var",n=>n.name==="email")[0];if(!v)return X("falta",'Dentro do try falta email = resposta["email"].',"Coloque uma Variável email dentro do try.");
+  if(nos(v.val)==="resposta.email")return X("chave","Você usou ponto.",'Use resposta["email"]',"AttributeError: 'dict' object has no attribute 'email'");let e=vEq(v,'resposta["email"]',"email");if(e)return e;
+  const x=elsOf(root,t,"exc");if(x.o)return x;if(String(x.err).trim()!=="KeyError")return X("excE",`O except está esperando ${String(x.err).trim()||"qualquer erro"}.`,"Chave que não existe dá KeyError.","KeyError: 'email'");
+  const w=kid(x,"var",n=>n.name==="email")[0];if(!w)return X("falta","Dentro do except falta o valor padrão.",'Coloque email = "não informado" dentro do except.');return vEq(w,'"não informado"',"email")},
+ ok:['resposta["email"] dá KeyError porque a chave não existe. O except pega o erro e guarda um valor padrão.','Nunca confie que a API mandou tudo. O atalho resposta.get("email", "não informado") faz o mesmo numa linha.'],z:()=>P(Di("resposta",'"nome": "Bia"'),Tr([V("email",'resposta["email"]')]),Ex("KeyError",[V("email",'"não informado"')]))},
+/* 7 Testes */
+{id:"tst1",m:7,sk:"tst",t:"Seu primeiro teste",ctx:"QA: antes de a função dobro ir para produção, prove que ela funciona.",d:'Fora da função, escreva o teste <code>assert dobro(5) == 10</code>.',h:"Peça assert no Programa, abaixo da função. Comparar é com ==.",s:()=>P(F("dobro","n",[R("n * 2")])),
+ c:()=>{const a=needTop("ast","O assert");if(a.o)return a;const g=nos(a.cond);const m=g.match(/^dobro\(5\)==(.+)$/);if(m&&m[1]!=="10")return X("assertE",`Você afirmou que dobro(5) dá ${m[1]}.`,"O dobro de 5 é 10: assert dobro(5) == 10","AssertionError");return cd(a,"dobro(5) == 10")},
+ ok:["Se a função estiver certa, o assert não mostra nada: silêncio quer dizer que passou. Se estiver errada, aparece AssertionError.","Ferramentas como o pytest rodam centenas de asserts assim a cada mudança no código. É a base da automação de testes."],z:()=>P(F("dobro","n",[R("n * 2")]),A("dobro(5) == 10"))},
+{id:"tst2",m:7,sk:"tst",t:"Testar a fronteira",ctx:"QA: o saque só pode acontecer se tiver saldo. Teste os três casos.",d:'Três testes: <code>assert pode_sacar(100, 50) == True</code>, <code>assert pode_sacar(100, 100) == True</code> e <code>assert pode_sacar(100, 150) == False</code>.',h:"Três peças assert no Programa, abaixo da função.",s:()=>P(F("pode_sacar","saldo, valor",[R("valor <= saldo")])),
+ c:()=>{const as=root.ch.filter(n=>n.t==="ast").map(n=>nos(n.cond));if(!as.length)return needTop("ast","O assert");
+  const has=(call,v)=>as.some(g=>v?(g===call+"==true"||g===call||g===call+"istrue"):(g===call+"==false"||g==="not"+call||g===call+"isfalse"));
+  for(const[call,v,lbl]of[["pode_sacar(100,50)",1,"pode_sacar(100, 50) == True"],["pode_sacar(100,100)",1,"pode_sacar(100, 100) == True"],["pode_sacar(100,150)",0,"pode_sacar(100, 150) == False"]]){
+   if(has(call,v))continue;if(has(call,!v))return X("assertE",`O teste de ${call.replace(",",", ")} espera o resultado oposto.`,`Com saldo 100, o certo é: assert ${lbl}`,"AssertionError");
+   return call==="pode_sacar(100,100)"?X("fronteira","Falta o teste da fronteira: sacar exatamente o saldo.",`Escreva assert ${lbl}`):X("falta",`Falta o teste assert ${lbl}.`,"Coloque mais uma peça assert no Programa.")}return null},
+ ok:["Três testes, três caminhos: abaixo do limite, no limite e acima. O do meio é o que mais pega bug: se alguém trocar <= por <, só ele falha.","Isso se chama análise de valor limite. É uma das primeiras técnicas de QA e pergunta comum em entrevista."],z:()=>P(F("pode_sacar","saldo, valor",[R("valor <= saldo")]),A("pode_sacar(100, 50) == True"),A("pode_sacar(100, 100) == True"),A("pode_sacar(100, 150) == False"))},
+{id:"tst3",m:7,sk:"tst",t:"Teste no formato pytest",ctx:"Projeto: o time usa pytest, que só acha funções cujo nome começa com test_.",d:'Crie a função <code>test_desconto()</code>, sem parâmetros, e dentro dela <code>assert aplicar_desconto(100, 10) == 90</code>.',h:"Uma nova peça Função no Programa, com o segundo campo vazio. O assert vai dentro dela.",s:()=>P(F("aplicar_desconto","preco, pct",[R("preco - preco * pct / 100")])),
+ c:()=>{const f=get("fun","test_desconto");if(f.o){const o=find("fun",n=>n.name!=="aplicar_desconto")[0];return o?X("nome",`A função se chama ${o.name}.`,"O nome precisa ser test_desconto. O pytest só encontra funções que começam com test_, em inglês."):f}
+  if(String(f.p).trim())return X("param","test_desconto está recebendo parâmetros.","Deixe os parênteses vazios: o pytest chama a função sozinho.");const a=inside(f,"ast","O assert","da função");if(a.o)return a;return cd(a,"aplicar_desconto(100, 10) == 90")},
+ ok:["Com o pytest instalado, o comando pytest acha sozinho toda função que começa com test_, roda e mostra quais passaram.","Um arquivo test_loja.py com dezenas de funções assim é o dia a dia de quem automatiza testes."],z:()=>P(F("aplicar_desconto","preco, pct",[R("preco - preco * pct / 100")]),F("test_desconto","",[A("aplicar_desconto(100, 10) == 90")]))},
+{id:"tst4",m:7,sk:"tst",t:"O teste acha o bug",ctx:"Bug reportado: quem tem exatamente 18 anos não consegue se cadastrar.",d:'Escreva <code>assert eh_maior(18) == True</code> para provar o bug. Depois conserte o return da função para <code>idade >= 18</code>.',h:"Primeiro a peça assert no Programa. Depois toque no return da função e troque > por >=.",s:()=>P(F("eh_maior","idade",[R("idade > 18")])),
+ c:()=>{const a=needTop("ast","O assert");if(a.o)return a;const g=nos(a.cond);if(g==="eh_maior(18)==false")return X("assertE","O teste afirma que 18 não é maior de idade.","Quem tem 18 pode se cadastrar: assert eh_maior(18) == True");
+  if(g!=="eh_maior(18)"){const e=cd(a,"eh_maior(18) == True");if(e)return e}const f=find("fun")[0];const r=f&&kid(f,"ret")[0];if(!r)return X("falta","O return da função sumiu.","Toque em Recomeçar.");
+  if(nos(r.val)==="idade>18")return X("fronteira","O teste está certo, mas a função ainda usa idade > 18.","Agora conserte o bug: troque o return para idade >= 18.","AssertionError   ← é isso que o seu teste mostra agora");return cd(r,"idade >= 18","val")},
+ ok:["Ciclo completo de QA: um teste que reproduz o bug, ele falha, você conserta, ele passa.","Esse teste fica no projeto para sempre. Se alguém reintroduzir o bug, ele falha na hora. Isso se chama teste de regressão."],z:()=>P(F("eh_maior","idade",[R("idade >= 18")]),A("eh_maior(18) == True"))},
+/* 8 Objetos */
+{id:"poo1",m:8,sk:"poo",t:"O molde do produto",ctx:"Loja: são milhares de produtos, cada um com nome e preço. Crie o molde.",d:'Crie a <b>Classe</b> <code>Produto</code>. Dentro, o <b>Método __init__</b> com <code>nome, preco</code>. Dentro dele, <code>self.nome = nome</code> e <code>self.preco = preco</code>.',h:"Classe no Programa. A peça “Método __init__” vai dentro da classe; no campo depois de self, escreva nome, preco. Depois, duas peças Atributo dentro do __init__.",s:()=>P(),
+ c:()=>{const c=get("cls","Produto");if(c.o)return c;const m=kid(c,"met",n=>n.name==="__init__")[0];if(!m){const o=kid(c,"met")[0];return o?X("nome",`O método se chama ${o.name}.`,"O nome precisa ser __init__, com dois tracinhos de cada lado."):X("falta","A classe ainda não tem o __init__.","Coloque a peça Método __init__ dentro da classe.")}
+  if(nos(m.p)!=="nome,preco")return X("param",`O __init__ recebe (${m.p}).`,"Escreva nome, preco no campo depois de self.");
+  for(const a of["nome","preco"]){const t=kid(m,"attr",n=>n.name===a)[0];if(!t)return kid(m,"var",n=>n.name===a).length?X("self",`Você usou uma Variável ${a} = ${a}, sem self.`,`Use a peça Atributo: self.${a} = ${a}. Variável comum some quando o método termina.`):X("falta",`Falta self.${a} = ${a} dentro do __init__.`,"Coloque a peça Atributo dentro do __init__.");const e=vEq(t,a,"self."+a);if(e)return e}return null},
+ ok:["O __init__ roda sozinho quando um produto nasce. Em self.nome = nome, o nome da direita é o que chegou de fora; o self.nome da esquerda fica guardado dentro do objeto.","Classes representam as coisas do sistema: Produto, Pedido, Usuario. Frameworks como o Django são cheios delas."],z:()=>P(prodCls())},
+{id:"poo2",m:8,sk:"poo",t:"Cadastrar um produto",ctx:"Loja: cadastrar a camisa nova, que custa R$ 59.90.",d:'Fora da classe, crie o <b>Objeto</b> <code>camisa = Produto("Camisa", 59.9)</code> e, embaixo, <code>print(camisa.preco)</code>.',h:"Peça Objeto no Programa, abaixo da classe. Texto com aspas, número sem.",s:()=>P(prodCls()),
+ c:()=>{const o=needTop("obj","O Objeto");if(o.o)return o;if(o.name!=="camisa")return X("nome",`O objeto se chama ${o.name}.`,"Troque o nome para camisa.");const g=nos(o.args),parts=String(o.args).split(",").filter(s=>s.trim());
+  if(parts.length<2)return X("param","Faltou um valor.",'O __init__ pede nome e preco: Produto("Camisa", 59.9)',"TypeError: Produto.__init__() missing 1 required positional argument: 'preco'");
+  if(g.startsWith("camisa,"))return X("aspas","Camisa está sem aspas.",'Escreva Produto("Camisa", 59.9)',"NameError: name 'Camisa' is not defined");if(g!=='"camisa",59.9'&&g!=='"camisa",59.90')return X("valor",`Está Produto(${o.args}).`,'Deve ser Produto("Camisa", 59.9)');
+  const p=root.ch.find(n=>n.t==="prt");if(p&&nos(p.txt)==='camisa["preco"]')return X("chave","Você usou colchetes.","Objeto usa ponto: camisa.preco. Colchetes são para dicionários.","TypeError: 'Produto' object is not subscriptable");const q=pr(root,"camisa.preco");if(q.o)return q;return at(root,q)<at(root,o)?X("ordem","O print está antes da camisa existir.","Coloque o print embaixo do objeto.","NameError: name 'camisa' is not defined"):null},
+ ok:['Aparece 59.9. O Python criou o objeto, rodou o __init__ com nome = "Camisa" e preco = 59.9 e guardou tudo em camisa.','Dá para criar quantos quiser: calca = Produto("Calça", 120). Cada um guarda o próprio preço, sem misturar.'],z:()=>{const c=prodCls();return P(c,Ob("camisa",'"Camisa", 59.9',c),Pr("camisa.preco"))}},
+{id:"poo3",m:8,sk:"poo",t:"Produto em promoção",ctx:"Loja: cada produto precisa saber aplicar o próprio desconto.",d:'Na classe Produto, crie o método <code>aplicar_desconto</code> com o parâmetro <code>pct</code>. Dentro: <code>self.preco = self.preco - self.preco * pct / 100</code>.',h:"Peça Método dentro da classe, abaixo do __init__. Dentro dele, uma peça Atributo preco.",s:()=>P(prodCls()),
+ c:()=>{const m=get("met","aplicar_desconto");if(m.o)return m;if(nos(m.p)!=="pct")return X("param",`O método recebe (${m.p}).`,"Escreva pct no campo depois de self.");const a=kid(m,"attr",n=>n.name==="preco")[0];
+  if(!a)return kid(m,"var",n=>n.name==="preco").length?X("self","Você usou uma Variável preco, sem self.","Use a peça Atributo: assim o novo preço fica guardado no produto."):X("falta","Falta self.preco = ... dentro do método.","Coloque a peça Atributo preco dentro de aplicar_desconto.");
+  const g=nos(a.val);if(["self.preco-self.preco*pct/100","self.preco*(1-pct/100)","self.preco-(self.preco*pct/100)"].includes(g))return null;
+  return g.includes("preco")&&!g.includes("self.")?X("self","Você usou preco sem self.","Dentro do método, o preço guardado é self.preco: self.preco - self.preco * pct / 100","NameError: name 'preco' is not defined"):X("valor",`Está self.preco = ${a.val}.`,"Deve ser self.preco = self.preco - self.preco * pct / 100")},
+ ok:["Agora camisa.aplicar_desconto(10) muda o preço da própria camisa: 59.9 vira 53.91.","O método junta o dado e a regra no mesmo lugar. Quem usa não precisa saber a conta, só chamar."],z:()=>{const c=prodCls();c.ch.push(Me("aplicar_desconto","pct",[At("preco","self.preco - self.preco * pct / 100")]));return P(c)}},
+{id:"poo4",m:8,sk:"poo",t:"Depósito na conta",ctx:"Banco digital: a conta precisa receber depósitos.",d:'Na classe Conta, crie o método <code>depositar</code> com o parâmetro <code>valor</code> e, dentro, <code>self.saldo = self.saldo + valor</code>.',h:"Peça Método dentro da classe. Dentro dele, a peça Atributo saldo com valor self.saldo + valor.",s:()=>P(contaBase()),
+ c:()=>{const m=get("met","depositar");if(m.o)return m;if(nos(m.p)!=="valor")return X("param",`O método recebe (${m.p}).`,"Escreva valor no campo depois de self.");const a=kid(m,"attr",n=>n.name==="saldo")[0];if(!a)return X("falta","Falta self.saldo = ... dentro de depositar.","Coloque a peça Atributo saldo dentro do método.");
+  const v=nos(a.val);if(v==="saldo+valor")return X("self","Você usou saldo sem self.","Para ler o saldo guardado no objeto, use self.saldo: self.saldo + valor","NameError: name 'saldo' is not defined");if(v==="valor")return X("acum","Está self.saldo = valor.","Some ao que já tinha: self.saldo + valor. Do jeito atual, o depósito apaga o saldo antigo.");return v==="self.saldo+valor"||v==="valor+self.saldo"?null:vEq(a,"self.saldo + valor","self.saldo")},
+ ok:["Se conta = Conta(100) e depois conta.depositar(50), o saldo dela passa a 150. É o acumulador, só que guardado dentro do objeto.","Cada conta tem o próprio saldo: depositar na conta da Ana não mexe na do Artur. Banco, carrinho e estoque funcionam assim."],z:()=>P(contaDep())},
+{id:"poo5",m:8,sk:"poo",t:"Regra do saque",ctx:"Banco digital: não pode sacar mais do que tem.",d:'Crie o método <code>sacar(valor)</code>. Dentro: <code>if valor <= self.saldo:</code> com <code>self.saldo = self.saldo - valor</code> e <code>return True</code>; logo abaixo, um else com <code>return False</code>.',h:"Dentro do if vão duas peças: o Atributo saldo e o return True, nessa ordem. O else fica fora do if, logo abaixo, dentro do método.",s:()=>P(contaDep()),
+ c:()=>{const m=get("met","sacar");if(m.o)return m;if(nos(m.p)!=="valor")return X("param",`O método recebe (${m.p}).`,"Escreva valor no campo depois de self.");const d=inside(m,"dec","A Decisão","do método");if(d.o)return d;
+  if(nos(d.cond)==="valor<=saldo")return X("self","A condição usa saldo sem self.","Use valor <= self.saldo","NameError: name 'saldo' is not defined");let e=cd(d,"valor <= self.saldo");if(e)return e;
+  const a=kid(d,"attr",n=>n.name==="saldo")[0];if(!a)return X("falta","Dentro do if falta tirar o dinheiro.","Coloque o Atributo saldo dentro do if, com valor self.saldo - valor.");e=vEq(a,"self.saldo - valor","self.saldo");if(e)return e;
+  const r=rt(d,"True");if(r.o)return r;if(at(d,r)<at(d,a))return X("cedo","O return True está antes do desconto.","Coloque o return por último. Como ele encerra o método na hora, o saldo nunca seria descontado.");
+  const l=elsOf(m,d);if(l.o)return l;e=rt(l,"False");return e.o?e:null},
+ ok:["Com saldo 100, sacar(30) desconta e devolve True; sacar(500) não mexe no saldo e devolve False.","Para QA, esse método pede três testes: saque menor que o saldo, maior, e exatamente igual. É por causa desse último que a condição usa <= e não <."],z:()=>{const c=contaDep();c.ch.push(Me("sacar","valor",[D("valor <= self.saldo",[At("saldo","self.saldo - valor"),R("True")]),El([R("False")])]));return P(c)}},
+{id:"poo6",m:8,sk:"poo",t:"Usar a conta",ctx:"Banco digital: abrir uma conta com R$ 100, depositar R$ 50 e conferir o saldo.",d:'Fora da classe: <code>conta = Conta(100)</code>, depois uma <b>Chamada</b> <code>conta.depositar(50)</code> e, por último, <code>print(conta.saldo)</code>.',h:"Três peças no Programa, abaixo da classe, nesta ordem: Objeto, Chamada, print.",s:()=>P(contaDep()),
+ c:()=>{const o=needTop("obj","O Objeto");if(o.o)return o;if(o.name!=="conta")return X("nome",`O objeto se chama ${o.name}.`,"Troque o nome para conta.");if(nos(o.args)!=="100")return X("valor",`Está Conta(${o.args}).`,"O objeto deve ser criado com Conta(100).");
+  const k=needTop("cal","A Chamada");if(k.o)return k;const v=nos(k.expr);if(v==="conta.depositar")return X("paren","Faltaram os parênteses.","Escreva conta.depositar(50)");if(v==="depositar(50)")return X("valor","Faltou dizer de qual conta.","Escreva conta.depositar(50)","NameError: name 'depositar' is not defined");if(v!=="conta.depositar(50)")return X("valor",`Está ${k.expr}.`,"Deve ser conta.depositar(50)");
+  if(at(root,k)<at(root,o))return X("ordem","O depósito vem antes de a conta existir.","Primeiro crie a conta, depois deposite.","NameError: name 'conta' is not defined");const p=pr(root,"conta.saldo");if(p.o)return p;return at(root,p)<at(root,k)?X("ordem","O print vem antes do depósito.","Coloque o print por último, senão ele mostra 100."):null},
+ ok:["Na tela: 150. Molde, objeto, uma ação que muda o estado e a leitura do resultado: um programa orientado a objetos completo.","O Python lê de cima para baixo: criar, depois agir, depois conferir. Com isso você já lê boa parte do código de testes automatizados e de sistemas simples."],z:()=>{const c=contaDep();return P(c,Ob("conta","100",c),C("conta.depositar(50)"),Pr("conta.saldo"))}},
+/* 9 Projeto real */
+{id:"api1",m:9,sk:"api",t:"Ler a resposta da API",ctx:"Integração: a API de clientes respondeu. Mostre o nome se deu certo; se não, avise.",d:'<code>if resposta["status"] == 200:</code> com <code>print(resposta["dados"]["nome"])</code>; abaixo, um else com <code>print("Erro na API")</code>.',h:"Os dados estão num dicionário dentro de outro, então são dois colchetes seguidos.",s:()=>P(Di("resposta",'"status": 200, "dados": {"nome": "Ana"}')),
+ c:()=>{const d=chkIf(root,'resposta["status"] == 200','resposta["dados"]["nome"]');if(d.o)return d;const l=elsOf(root,d);if(l.o)return l;const p=pr(l,'"Erro na API"');return p.o?p:null},
+ ok:["Status 200 quer dizer “deu certo”. Outros comuns: 404 (não encontrado) e 500 (erro no servidor). Os dados vêm dentro de outro dicionário, por isso os dois colchetes.","Com a biblioteca requests, resposta = requests.get(url) e resposta.json() devolve um dicionário igual a esse."],z:()=>P(Di("resposta",'"status": 200, "dados": {"nome": "Ana"}'),D('resposta["status"] == 200',[Pr('resposta["dados"]["nome"]')]),El([Pr('"Erro na API"')]))},
+{id:"api2",m:9,sk:"api",t:"Só os ativos",ctx:"Painel admin: montar a lista com o nome dos usuários ativos.",d:'Crie a lista vazia <code>ativos = []</code>. Depois <code>for u in usuarios:</code> com <code>if u["ativo"]:</code> e, dentro, <code>ativos.append(u["nome"])</code>. Por fim, <code>print(ativos)</code>.',h:"Para a lista vazia, use a peça Lista e apague os itens. A Chamada append vai dentro do if. O print fica fora do for.",s:()=>P(Li("usuarios",USRS)),
+ c:()=>{const l=root.ch.find(n=>n.name==="ativos"&&((n.t==="lis"&&!String(n.items).trim())||(n.t==="var"&&nos(n.val)==="[]")));if(!l)return top("lis",n=>n.name==="ativos")?X("valor","A lista ativos não está vazia.","Apague os itens: ela começa vazia, ativos = []."):X("falta","Falta a lista vazia ativos no Programa.","Coloque a peça Lista, troque o nome para ativos e apague os itens.");
+  const r=needTop("rep","A Repetição");if(r.o)return r;if(at(root,l)>at(root,r))return X("ordem","ativos = [] está depois do for.","Coloque a lista antes do for.","NameError: name 'ativos' is not defined");let e=fr(r,"u","usuarios");if(e)return e;
+  const d=inside(r,"dec","A Decisão","do for");if(d.o)return d;if(nos(d.cond)!=='u["ativo"]==true'){e=cd(d,'u["ativo"]');if(e)return e}
+  const k=kid(d,"cal")[0];if(!k)return X("falta","Dentro do if falta o append.",'Coloque a peça Chamada dentro do if: ativos.append(u["nome"])');if(nos(k.expr)!=='ativos.append(u["nome"])')return X(nos(k.expr).includes("u.nome")?"chave":"valor",`Está ${k.expr}.`,'Deve ser ativos.append(u["nome"])');
+  if(find("prt",()=>1,r).length)return X("dentro","O print está dentro do for.","Coloque print(ativos) depois do for, para mostrar a lista pronta uma vez só.");const p=pr(root,"ativos");if(p.o)return p;return at(root,p)<at(root,r)?X("ordem","O print está antes do for.","Coloque depois: antes, a lista ainda está vazia."):null},
+ ok:["Aparece ['Ana', 'Caio']. if u[\"ativo\"] já basta: o True ou False guardado é a própria resposta.","Pegar uma lista da API, filtrar e montar outra lista é rotina de back-end, de automação e de análise de dados."],z:()=>P(Li("usuarios",USRS),Li("ativos",""),Fo("u","usuarios",[D('u["ativo"]',[C('ativos.append(u["nome"])')])]),Pr("ativos"))},
+{id:"api3",m:9,sk:"api",t:"Quantos falharam?",ctx:"Relatório diário: quantos pagamentos falharam hoje?",d:'<code>falhas = 0</code>; <code>for s in status:</code> com <code>if s == "falhou":</code> e <code>falhas = falhas + 1</code> dentro; depois do for, <code>print(falhas)</code>.',h:"É o acumulador com um if no meio: a Variável falhas + 1 vai dentro do if, que fica dentro do for.",s:()=>P(Li("status",'"pago", "falhou", "pago", "falhou", "pago"')),
+ c:()=>chkAcc({acc:"falhas",it:"s",lst:"status",add:"falhas + 1",cond:'s == "falhou"'}),
+ ok:["Aparece 2. É o acumulador de novo, só que soma 1 apenas quando a condição bate. Isso se chama contador.","Contar erros, pagamentos recusados ou testes reprovados vira painel, alerta e relatório."],z:()=>P(Li("status",'"pago", "falhou", "pago", "falhou", "pago"'),V("falhas","0"),Fo("s","status",[D('s == "falhou"',[V("falhas","falhas + 1")])]),Pr("falhas"))},
+{id:"api4",m:9,sk:"api",t:"Chefão: validar cadastro",ctx:"API de cadastro: antes de salvar, validar o e-mail e a senha que chegaram.",d:'Crie <code>validar(usuario)</code>: <code>if "@" not in usuario["email"]:</code> com <code>return "E-mail inválido"</code>; <code>elif len(usuario["senha"]) < 8:</code> com <code>return "Senha curta"</code>; <code>else:</code> com <code>return "OK"</code>.',h:"Decisão, Senão se e Senão, todos dentro da função, um embaixo do outro. Um return dentro de cada.",s:()=>P(),
+ c:()=>{const f=chkFun("validar","usuario");if(f.o)return f;const d=inside(f,"dec","A Decisão","da função");if(d.o)return d;let e=cd(d,'"@" not in usuario["email"]');if(e)return e;e=rt(d,'"E-mail inválido"');if(e.o)return e;
+  const i=elsOf(f,d,"eli");if(i.o)return i;e=cd(i,'len(usuario["senha"]) < 8');if(e)return e;e=rt(i,'"Senha curta"');if(e.o)return e;const l=elsOf(f,i);if(l.o)return l;e=rt(l,'"OK"');return e.o?e:null},
+ ok:['validar({"email": "ana.com", "senha": "123"}) devolve "E-mail inválido" e nem olha a senha: o Python para na primeira condição verdadeira.',"Toda API valida o que chega antes de salvar. Você escreveu uma com regras de negócio, dicionário e funções. Próximo passo fora daqui: Git, SQL e uma API com FastAPI."],z:()=>P(F("validar","usuario",[D('"@" not in usuario["email"]',[R('"E-mail inválido"')]),Ei('len(usuario["senha"]) < 8',[R('"Senha curta"')]),El([R('"OK"')])]))}
+];
+
+/* ---------- treino sem fim: exercícios sorteados ---------- */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const cmp=(a,op,b)=>op===">"?a>b:op==="<"?a<b:op===">="?a>=b:op==="<="?a<=b:a===b;
+const G=[
+ {sk:"log",mk:()=>[...pick([["fone","89.90"],["caneca","35"],["livro","42.50"],["camiseta","59.90"],["cabo USB","19.90"]]),ri(2,6)],
+  b:([p,v,q])=>({t:"Total do carrinho",ctx:`Loja: o cliente levou ${q} unidades de ${p}.`,d:`Com <code>preco = ${v}</code> pronto, crie <code>quantidade = ${q}</code> e <code>total = preco * quantidade</code>.`,h:"Duas Variáveis no Programa, nesta ordem. Multiplicar é com *.",s:()=>P(V("preco",v)),c:()=>chkMul(q),ok:[`total vale ${(+v*q).toFixed(2)}. O Python faz a conta da direita e guarda o resultado na esquerda.`],z:()=>P(V("preco",v),V("quantidade",String(q)),V("total","preco * quantidade"))})},
+ {sk:"log",mk:()=>[pick(["Ana","Caio","Bia","Duda","Léo"]),pick([["Olá","Olá, {nome}!"],["Pedido","Pedido confirmado, {nome}"],["Boas-vindas","Bem-vindo de volta, {nome}"]])],
+  b:([n,[k,msg]])=>({t:"Mensagem personalizada",ctx:"App: a mensagem precisa ter o nome de quem está logado.",d:`Coloque <code>print(f"${esc(msg)}")</code>.`,h:"Peça print, com a letra f colada antes das aspas e a variável entre chaves.",s:()=>P(V("nome",`"${n}"`)),c:()=>{const p=pr(root,`f"${msg}"`);return p.o?p:null},ok:[`Aparece ${msg.replace("{nome}",n)}. O f troca {nome} pelo valor guardado.`],z:()=>P(V("nome",`"${n}"`),Pr(`f"${msg}"`))})},
+ {sk:"dec",mk:()=>{const s=pick([["estoque","<",5,"Repor estoque","Alerta de estoque baixo"],["tentativas",">=",3,"Conta bloqueada","Segurança do login"],["total",">=",200,"Frete grátis","Regra de frete"],["temperatura",">",38,"Alerta de febre","App de saúde"],["dias_atraso",">",30,"Cobrança enviada","Financeiro"]]);return[...s,ri(1,60)]},
+  b:([v,op,k,msg,ctx,n])=>({t:"Regra de negócio",ctx:`${ctx}: ${v} vale ${n} agora.`,d:`Monte <code>if ${v} ${esc(op)} ${k}:</code> com <code>print("${msg}")</code> dentro.`,h:"Decisão no Programa, abaixo da variável. O print vai dentro da caixa azul.",s:()=>P(V(v,String(n))),c:()=>{const d=chkIf(root,`${v} ${op} ${k}`,`"${msg}"`);return d.o?d:null},ok:[`Como ${v} vale ${n}, a pergunta ${n} ${op} ${k} dá ${cmp(n,op,k)?"True: o print roda.":"False: o print é pulado e nada aparece."}`],z:()=>P(V(v,String(n)),D(`${v} ${op} ${k}`,[Pr(`"${msg}"`)]))})},
+ {sk:"dec",mk:()=>[...pick([["saldo","valor","Pagamento aprovado","Saldo insuficiente"],["vagas","inscritos","Inscrição confirmada","Turma lotada"]]),ri(20,90),ri(20,90)],
+  b:([a,b,m1,m2,x,y])=>({t:"Aprovado ou recusado",ctx:`Sistema: ${a} = ${x} e ${b} = ${y}.`,d:`Monte <code>if ${a} >= ${b}:</code> com <code>print("${m1}")</code> e, logo abaixo, um else com <code>print("${m2}")</code>.`,h:"O Senão fica no espaço logo abaixo da caixa do if, fora dela.",s:()=>P(V(a,String(x)),V(b,String(y))),c:()=>{const d=chkIf(root,`${a} >= ${b}`,`"${m1}"`);if(d.o)return d;const l=elsOf(root,d);if(l.o)return l;const p=pr(l,`"${m2}"`);return p.o?p:null},ok:[`${x} >= ${y} dá ${x>=y?`True, então aparece ${m1}`:`False, então aparece ${m2}`}. Sempre roda um dos dois.`],z:()=>P(V(a,String(x)),V(b,String(y)),D(`${a} >= ${b}`,[Pr(`"${m1}"`)]),El([Pr(`"${m2}"`)]))})},
+ {sk:"dec",mk:()=>[ri(2,10)],
+  b:([n])=>({t:"Situação do aluno",ctx:`Escola online: a nota do aluno é ${n}.`,d:'<code>if nota >= 7:</code> com <code>print("Aprovado")</code>; <code>elif nota >= 5:</code> com <code>print("Recuperação")</code>; <code>else:</code> com <code>print("Reprovado")</code>.',h:"Três caixas no Programa: Decisão, Senão se, Senão. Um print dentro de cada.",s:()=>P(V("nota",String(n))),
+   c:()=>{const d=chkIf(root,"nota >= 7",'"Aprovado"');if(d.o)return d;const i=elsOf(root,d,"eli");if(i.o)return i;let e=cd(i,"nota >= 5");if(e)return e;e=pr(i,'"Recuperação"');if(e.o)return e;const l=elsOf(root,i);if(l.o)return l;e=pr(l,'"Reprovado"');return e.o?e:null},ok:[`Com nota ${n}, aparece ${n>=7?"Aprovado":n>=5?"Recuperação":"Reprovado"}. O Python para na primeira pergunta que der verdade.`],z:()=>P(V("nota",String(n)),D("nota >= 7",[Pr('"Aprovado"')]),Ei("nota >= 5",[Pr('"Recuperação"')]),El([Pr('"Reprovado"')]))})},
+ {sk:"est",mk:()=>pick([["tarefas",'"revisar PR", "corrigir bug"','"escrever teste"'],["carrinho",'"camisa", "tênis"','"meia"'],["erros",'"404", "500"','"timeout"'],["tags",'"python", "api"','"pytest"']]),
+  b:([l,it,nv])=>({t:"Adicionar na lista",ctx:`Sistema: chegou mais um item para ${l}.`,d:`Use uma Chamada: <code>${l}.append(${esc(nv)})</code>.`,h:"Nome da lista, ponto, append e o novo item entre aspas nos parênteses.",s:()=>P(Li(l,it)),c:()=>{const k=needTop("cal","A Chamada");if(k.o)return k;const g=nos(k.expr);if(g===nos(`${l}.append(${nv})`))return null;if(!g.includes("("))return X("paren","Faltaram os parênteses.",`Escreva ${l}.append(${nv})`);return X("valor",`Está ${k.expr}.`,`Deve ser ${l}.append(${nv})`)},ok:[`append coloca ${nv} no fim. Agora ${l} tem 3 itens e ${l}[-1] é o último.`],z:()=>P(Li(l,it),C(`${l}.append(${nv})`))})},
+ {sk:"rep",mk:()=>pick([["clientes","cliente",'"Ana", "Bia", "Caio"',"Notificando {cliente}"],["arquivos","arquivo",'"a.csv", "b.csv"',"Processando {arquivo}"],["testes","teste",'"login", "checkout", "busca"',"Rodando teste de {teste}"],["urls","url",'"/home", "/perfil"',"Verificando {url}"]]),
+  b:([l,it,items,msg])=>({t:"Para cada item",ctx:`Rotina: fazer algo com cada item de ${l}.`,d:`<code>for ${it} in ${l}:</code> com <code>print(f"${esc(msg)}")</code> dentro.`,h:"Troque os dois campos da Repetição. O print vai dentro, com f antes das aspas.",s:()=>P(Li(l,items)),c:()=>{const r=needTop("rep","A Repetição");if(r.o)return r;const e=fr(r,it,l);if(e)return e;const p=pr(r,`f"${msg}"`);return p.o?p:null},ok:[`Aparece uma linha para cada item de ${l}. Em cada volta, ${it} vale um item diferente.`],z:()=>P(Li(l,items),Fo(it,l,[Pr(`f"${msg}"`)]))})},
+ {sk:"rep",mk:()=>[...pick([["vendas","venda","soma"],["gastos","gasto","total"],["horas","h","total_horas"],["pontos","p","placar"]]),[ri(5,50),ri(5,50),ri(5,50),ri(5,50)]],
+  b:([l,it,acc,ns])=>({t:"Somar tudo",ctx:`Relatório: somar os ${l} da semana.`,d:`<code>${acc} = 0</code>; <code>for ${it} in ${l}:</code> com <code>${acc} = ${acc} + ${it}</code> dentro; depois do for, <code>print(${acc})</code>.`,h:"Ordem: lista, variável começando em 0, repetição, print. O print fica fora do for.",s:()=>P(Li(l,ns.join(", "))),c:()=>chkAcc({acc,it,lst:l,add:`${acc} + ${it}`}),ok:[`Resultado: ${ns.reduce((a,b)=>a+b,0)}. Cada volta soma um valor ao que já tinha.`],z:()=>P(Li(l,ns.join(", ")),V(acc,"0"),Fo(it,l,[V(acc,`${acc} + ${it}`)]),Pr(acc))})},
+ {sk:"rep",mk:()=>{const s=pick([["respostas","r",'"sim"',"sims"],["logs","linha",'"ERRO"',"erros"],["entregas","e",'"atrasada"',"atrasos"]]);const opts={respostas:['"sim"','"não"'],logs:['"OK"','"ERRO"'],entregas:['"no prazo"','"atrasada"']}[s[0]];return[...s,Array.from({length:6},()=>pick(opts))]},
+  b:([l,it,alvo,acc,vals])=>({t:"Contar ocorrências",ctx:`Painel: quantas vezes aparece ${alvo} em ${l}?`,d:`<code>${acc} = 0</code>; <code>for ${it} in ${l}:</code> com <code>if ${it} == ${esc(alvo)}:</code> e <code>${acc} = ${acc} + 1</code> dentro; depois, <code>print(${acc})</code>.`,h:"Contador: a soma de 1 vai dentro do if, que fica dentro do for.",s:()=>P(Li(l,vals.join(", "))),c:()=>chkAcc({acc,it,lst:l,add:`${acc} + 1`,cond:`${it} == ${alvo}`}),ok:[`Resultado: ${vals.filter(v=>v===alvo).length}. Só soma 1 quando a condição bate.`],z:()=>P(Li(l,vals.join(", ")),V(acc,"0"),Fo(it,l,[D(`${it} == ${alvo}`,[V(acc,`${acc} + 1`)])]),Pr(acc))})},
+ {sk:"est",mk:()=>pick([["pedido",'"id": 7, "status": "enviado", "total": 99.9',"status"],["produto",'"nome": "Mouse", "preco": 60, "estoque": 12',"estoque"],["cliente",'"nome": "Leo", "cidade": "Recife", "vip": True',"cidade"],["config",'"tema": "escuro", "idioma": "pt"',"idioma"]]),
+  b:([d,items,k])=>({t:"Ler a ficha",ctx:`API: mostrar o campo ${k} de ${d}.`,d:`Coloque <code>print(${d}["${k}"])</code>.`,h:"Nome do dicionário, colchetes e a chave entre aspas.",s:()=>P(Di(d,items)),c:()=>{const p=needTop("prt","O print");if(p.o)return p;const g=nos(p.txt);if(g===nos(`${d}["${k}"]`))return null;if(g===`${d}.${k}`)return X("chave",`Você usou ${d}.${k}, com ponto.`,`No dicionário é com colchetes e aspas: ${d}["${k}"]`,`AttributeError: 'dict' object has no attribute '${k}'`);if(g===`${d}[${k}]`)return X("aspas","A chave está sem aspas.",`Escreva ${d}["${k}"]`,`NameError: name '${k}' is not defined`);return X("valor",`Está print(${p.txt}).`,`Deve ser print(${d}["${k}"])`)},ok:[`O dicionário guarda pela etiqueta. ${d}["${k}"] vai direto no valor, sem procurar.`],z:()=>P(Di(d,items),Pr(`${d}["${k}"]`))})},
+ {sk:"fun",mk:()=>pick([["com_imposto","preco","preco * 1.1","preco_com_imposto(100) dá 110.0"],["em_reais","dolar","dolar * 5","em_reais(10) dá 50"],["minutos","horas","horas * 60","minutos(2) dá 120"],["iniciais","nome","nome[0]",'iniciais("Ana") dá "A"'],["maiusculo","texto","texto.upper()",'maiusculo("oi") dá "OI"']]),
+  b:([f,p,e,ex])=>({t:"Função utilitária",ctx:"Projeto: essa conta aparece em vários lugares. Vire uma função.",d:`Crie a função <code>${f}</code> recebendo <code>${p}</code>, com <code>return ${esc(e)}</code> dentro.`,h:"Função no Programa, parâmetro no segundo campo, return dentro.",s:()=>P(),c:()=>{const x=chkFun(f,p);if(x.o)return x;const r=rt(x,e);return r.o?r:null},ok:[`${ex.replace("preco_com_imposto","com_imposto")}. A função recebe a entrada e devolve o resultado com return.`],z:()=>P(F(f,p,[R(e)]))})},
+ {sk:"tst",mk:()=>{const s=pick([["triplo","n","n * 3",x=>x*3],["soma","a, b","a + b",null],["desconto10","preco","preco - 10",x=>x-10]]);return[...s.slice(0,3),s[0]==="soma"?[ri(1,20),ri(1,20)]:[ri(2,50)]]},
+  b:([f,p,e,args])=>{const exp=f==="soma"?args[0]+args[1]:f==="triplo"?args[0]*3:args[0]-10;const call=`${f}(${args.join(", ")})`;return{t:"Escrever o teste",ctx:`QA: provar que ${f} funciona antes do deploy.`,d:`Escreva <code>assert ${call} == ${exp}</code>.`,h:"Peça assert no Programa, abaixo da função. Comparar é com ==.",s:()=>P(F(f,p,[R(e)])),c:()=>{const a=needTop("ast","O assert");if(a.o)return a;const m=nos(a.cond).match(/^(.+\))==(.+)$/);if(m&&m[1]===nos(call)&&m[2]!==String(exp))return X("assertE",`Você afirmou que ${call} dá ${m[2]}.`,`Faça a conta: o certo é ${exp}.`,"AssertionError");return cd(a,`${call} == ${exp}`)},ok:[`Se ${f} estiver certa, o teste passa em silêncio. Se alguém quebrar a função, ele grita AssertionError.`],z:()=>P(F(f,p,[R(e)]),A(`${call} == ${exp}`))}}},
+ {sk:"err",mk:()=>pick([["quantidade",'"dez"',"int","Quantidade inválida"],["preco",'"abc"',"float","Preço inválido"],["cep",'"12a45"',"int","CEP só com números"]]),
+  b:([v,ent,fn,msg])=>({t:"Entrada à prova de erro",ctx:`Formulário: o campo ${v} chegou como ${ent}.`,d:`<code>try:</code> com <code>${v} = ${fn}(entrada)</code>; abaixo, <code>except ValueError:</code> com <code>print("${msg}")</code>.`,h:"Peça Tentar com a Variável dentro; a peça Se der erro logo abaixo, fora dela.",s:()=>P(V("entrada",ent)),c:()=>{const t=needTop("try","O Tentar (try)");if(t.o)return t;const a=kid(t,"var",n=>n.name===v)[0];if(!a)return X("falta",`Dentro do try falta ${v} = ${fn}(entrada).`,"Coloque uma Variável dentro do try.");let e=vEq(a,`${fn}(entrada)`,v);if(e)return e;const x=elsOf(root,t,"exc");if(x.o)return x;if(String(x.err).trim()!=="ValueError")return X("excE",`O except espera ${String(x.err).trim()||"qualquer erro"}.`,"Texto que não vira número dá ValueError.",`ValueError: could not convert string to ${fn==="int"?"int":"float"}`);e=pr(x,`"${msg}"`);return e.o?e:null},ok:[`${fn}(${ent}) dá ValueError. O try pega e o usuário vê ${msg}, em vez de o sistema cair.`],z:()=>P(V("entrada",ent),Tr([V(v,`${fn}(entrada)`)]),Ex("ValueError",[Pr(`"${msg}"`)]))})},
+ {sk:"poo",mk:()=>pick([["Pedido","numero"],["Cliente","email"],["Tarefa","titulo"],["Ingresso","assento"],["Funcionario","cargo"]]),
+  b:([C_,a])=>({t:"Criar o molde",ctx:`Sistema: cada ${C_} precisa guardar seu ${a}.`,d:`Crie a classe <code>${C_}</code> com o método <code>__init__</code> recebendo <code>${a}</code> e, dentro, <code>self.${a} = ${a}</code>.`,h:"Classe no Programa, Método __init__ dentro dela, Atributo dentro do __init__.",s:()=>P(),c:()=>{const c=get("cls",C_);if(c.o)return c;const m=kid(c,"met",n=>n.name==="__init__")[0];if(!m)return X("falta","Falta o __init__ na classe.","Use a peça Método __init__ dentro da classe.");if(nos(m.p)!==a)return X("param",`O __init__ recebe (${m.p}).`,`Escreva ${a} no campo depois de self.`);const t=kid(m,"attr",n=>n.name===a)[0];if(!t)return kid(m,"var",n=>n.name===a).length?X("self",`Você usou uma Variável ${a}, sem self.`,`Use a peça Atributo: self.${a} = ${a}`):X("falta",`Falta self.${a} = ${a}.`,"Coloque a peça Atributo dentro do __init__.");return vEq(t,a,"self."+a)},ok:[`Todo ${C_} agora nasce com o próprio ${a}, guardado com self.`],z:()=>P(Cl(C_,[Me("__init__",a,[At(a,a)])]))})},
+ {sk:"rep",mk:()=>pick([["tentativas",3,"Tentando de novo..."],["paginas",4,"Baixando página..."],["checagens",5,"Checando status..."]]),
+  b:([c,k,msg])=>({t:"Repetir até um limite",ctx:`Integração: fazer isso no máximo ${k} vezes.`,d:`Com <code>${c} = 0</code>, monte <code>while ${c} < ${k}:</code> com <code>print("${msg}")</code> e <code>${c} = ${c} + 1</code> dentro.`,h:"Dentro do Enquanto vão duas peças: o print e a Variável que aumenta.",s:()=>P(V(c,"0")),c:()=>{const w=needTop("whl","A peça Enquanto");if(w.o)return w;let e=cd(w,`${c} < ${k}`);if(e)return e;e=pr(w,`"${msg}"`);if(e.o)return e;const a=kid(w,"var",n=>n.name===c)[0];if(!a)return X("infinito",`Nada dentro do while muda ${c}.`,`Coloque ${c} = ${c} + 1 dentro dele.`,"(o programa fica repetindo para sempre)");return vEq(a,`${c} + 1`,c)},ok:[`A mensagem aparece ${k} vezes. Quando ${c} chega a ${k}, a condição dá False e o while para.`],z:()=>P(V(c,"0"),W(`${c} < ${k}`,[Pr(`"${msg}"`),V(c,`${c} + 1`)]))})}
+];
+
+/* ---------- régua rumo ao júnior ---------- */
+const SK=[{k:"log",n:"Variáveis, tipos e contas",w:7},{k:"dec",n:"Decisões: if, elif, else",w:7},{k:"rep",n:"Repetições: for e while",w:7},{k:"est",n:"Listas e dicionários",w:9},{k:"fun",n:"Funções",w:9},{k:"err",n:"Tratar erros: try e except",w:5},{k:"tst",n:"Testes automatizados",w:8},{k:"poo",n:"Orientação a objetos",w:7},{k:"api",n:"Dados de API (JSON)",w:6}];
+const EXT=[{k:"git",n:"Git e GitHub",w:12,it:["Uso git add, commit e push sem consultar","Crio branch e abro pull request","Resolvo um conflito de merge","Tenho pelo menos 1 projeto meu no GitHub"]},
+ {k:"sql",n:"SQL básico",w:9,it:["Faço SELECT com WHERE e ORDER BY","Junto duas tabelas com JOIN","Uso INSERT, UPDATE e DELETE"]},
+ {k:"web",n:"API web com Python",w:8,it:["Sei o que são GET, POST e os status 200, 404 e 500","Consumi uma API com a biblioteca requests","Criei uma rota com FastAPI, Flask ou Django"]},
+ {k:"amb",n:"Ambiente e ferramentas",w:6,it:["Rodo python arquivo.py pelo terminal","Uso pip e ambiente virtual (venv)","Rodei os testes com o comando pytest","Já subi algo com Docker ou em nuvem"]}];
+const skL=k=>L.filter(l=>l.sk===k);
+function mastery(k){const ls=skL(k),d=ls.filter(l=>S.done.includes(l.id)).length;return .75*d/ls.length+.25*Math.min(1,(S.tc[k]||0)/5)}
+const extM=e=>e.it.filter((_,i)=>S.ext[e.k+i]).length/e.it.length;
+const gameScore=()=>SK.reduce((s,x)=>s+x.w*mastery(x.k),0),extScore=()=>EXT.reduce((s,x)=>s+x.w*extM(x),0);
+const LV=[[85,"Perfil júnior"],[70,"Quase júnior"],[50,"Nível de estágio"],[25,"Construindo a base"],[0,"Começando"]];
+const lvl=p=>LV.find(([m])=>p>=m)[1];
+function renderProg(){const g=gameScore(),x=extScore(),t=Math.round(g+x);
+ $("jrPct").textContent=t+"%";$("jrFill").style.width=t+"%";if($("prog").hidden)return;
+ $("pBig").textContent=t+"%";$("pLvl").textContent=lvl(t);$("pFill").style.width=t+"%";
+ $("pSplit").textContent=`${Math.round(g)} de 65 pontos vêm do jogo e ${Math.round(x)} de 35 do que você estudou fora. Só com o jogo, o máximo é 65: Git, SQL e APIs de verdade se aprendem praticando fora daqui.`;
+ const gaps=[...SK.map(s=>({s,gap:s.w*(1-mastery(s.k)),ext:0})),...EXT.map(s=>({s,gap:s.w*(1-extM(s)),ext:1}))].sort((a,b)=>b.gap-a.gap)[0];
+ if(!gaps||gaps.gap<.01)$("pNext").innerHTML=`<div><b>Régua completa.</b><p>Agora é currículo, GitHub organizado e entrevistas. Continue treinando para manter a mão quente.</p></div>`;
+ else if(gaps.ext){const i=gaps.s.it.findIndex((_,j)=>!S.ext[gaps.s.k+j]);$("pNext").innerHTML=`<div><b>Próximo passo: ${esc(gaps.s.n)}</b><p>É o que mais falta na sua régua (vale até +${gaps.gap.toFixed(1)} pontos). Estude fora do jogo e comece por: ${esc(gaps.s.it[i])}.</p></div>`}
+ else{const l=skL(gaps.s.k).find(l=>!S.done.includes(l.id));$("pNext").innerHTML=`<div><b>Próximo passo: ${esc(gaps.s.n)}</b><p>É o que mais falta na sua régua (vale até +${gaps.gap.toFixed(1)} pontos).${l?` Próxima lição: ${esc(l.t)}.`:" Lições feitas: faltam treinos certos desse assunto."}</p></div><button class="btn go" type="button" ${l?`data-go="${l.id}"`:`data-tr="${gaps.s.k}"`}>${l?"Ir para a lição":"Treinar agora"}</button>`}
+ $("pGame").innerHTML=SK.map(s=>{const m=Math.round(mastery(s.k)*100),ls=skL(s.k),d=ls.filter(l=>S.done.includes(l.id)).length,h=S.hit[s.k]||0,mi=S.miss[s.k]||0,nx=ls.find(l=>!S.done.includes(l.id));
+  return `<div class="sk"><div class="sh"><b>${esc(s.n)}</b><span>${m}%</span></div><div class="bar"><i style="width:${m}%"></i></div><div class="sm">${d} de ${ls.length} lições · ${Math.min(5,S.tc[s.k]||0)} de 5 treinos · ${h+mi?Math.round(h/(h+mi)*100)+"% das verificações certas":"sem tentativas ainda"} · peso ${s.w}</div><div class="sa">${nx?`<button class="btn" type="button" data-go="${nx.id}">Continuar lição</button>`:""}<button class="btn" type="button" data-tr="${s.k}">Treinar</button></div></div>`}).join("");
+ $("pExt").innerHTML=EXT.map(e=>{const m=Math.round(extM(e)*100);return `<div class="sk ext"><div class="sh"><b>${esc(e.n)}</b><span>${m}%</span></div><div class="bar"><i style="width:${m}%"></i></div><div class="sm">peso ${e.w}</div>${e.it.map((t,i)=>`<label><input type="checkbox" data-x="${e.k+i}" ${S.ext[e.k+i]?"checked":""}> ${esc(t)}</label>`).join("")}</div>`}).join("")}
+
+
+/* ---------- trilha Curso em Vídeo: montar + digitar ---------- */
+const Im=mod=>mk("imp",{mod}),Fr=(mod,name)=>mk("frm",{mod,name});
+const nz=s=>String(s??"").replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,"").replace(/'/g,'"');
+function kindOf(g,w,k){const G=nz(g),W=nz(w);
+ if(G.toLowerCase()===W.toLowerCase())return"maiusc";
+ if(/"/.test(W)&&!/"/.test(G)&&G===W.replace(/"/g,""))return"aspas";
+ if(/"/.test(G)&&!/"/.test(W)&&G.replace(/"/g,"")===W)return"aspasSobra";
+ if(/\d,\d/.test(G)&&G.replace(/(\d),(\d)/g,"$1.$2")===W)return"decimal";
+ if(/^f"/.test(W)&&"f"+G===W)return"fstr";
+ if(W.includes("==")&&G===W.replace(/==/g,"="))return"igual";
+ if(/=>|=</.test(G))return"sinal";
+ if(G===W.replace(">=",">")||G===W.replace("<=","<"))return"fronteira";
+ if(/\(\)$/.test(W)&&G===W.replace(/\(\)$/,""))return"paren";
+ if(/x/.test(G)&&W.includes("*")&&G.replace(/x/g,"*")===W)return"conta";
+ return k==="cond"?"cond":"valor"}
+const fieldsOf=t=>T[t].tpl.filter(p=>p[0]==="@").map(p=>p.slice(1));
+const inWhat=p=>p.t==="prog"?"no Programa":`dentro da caixa ${T[p.t].n} (${lineText(p)})`;
+const sameNode=(a,b)=>a.t===b.t&&fieldsOf(a.t).every(k=>nz(a[k])===nz(b[k]));
+function cmpKids(gp,wp){
+ for(let i=0;i<wp.ch.length;i++){const w=wp.ch[i],g=gp.ch[i],wl=lineText(w);
+  const lost=()=>all(root).some(n=>n!==root&&sameNode(n,w))
+   ?X("lugar",`A linha ${wl} está no lugar errado.`,`Ela precisa ficar ${inWhat(wp)}, ${i?`logo depois de ${lineText(wp.ch[i-1])}`:"como primeira linha"}. Apague (×) e coloque de novo no espaço certo.`)
+   :X("falta",`Falta a linha ${wl} ${inWhat(wp)}.`,`Use a peça ${T[w.t].n} e escreva: ${wl}`);
+  if(!g)return lost();
+  if(g.t!==w.t){if(gp.ch.slice(i+1).some(n=>n.t===w.t))return X("ordem",`A ordem está trocada: no lugar de ${wl} veio ${lineText(g)}.`,`O Python lê de cima para baixo. A ordem certa é: ${wp.ch.map(n=>lineText(n)).join("  →  ")}`);return lost()}
+  for(const k of fieldsOf(w.t)){if(nz(g[k])===nz(w[k]))continue;const kk=kindOf(g[k],w[k],k);
+   return X(kk,`A linha está ${lineText(g)}.`,`Ela deve ficar: ${wl}`,(kk==="maiusc"||kk==="aspas")&&/^[A-Za-z_]/.test(String(g[k]).trim())?`NameError: name '${String(g[k]).trim().replace(/[^\w].*$/,"")}' is not defined`:undefined)}
+  if(T[w.t].box){const e=cmpKids(g,w);if(e)return e}}
+ if(gp.ch.length>wp.ch.length){const x=gp.ch[wp.ch.length];return X("lugar",`Sobrou a linha ${lineText(x)} ${inWhat(gp)}.`,"Essa peça não faz parte da tarefa ou está no lugar errado. Apague (×) ou leve para onde a tarefa pede.")}
+ return null}
+function cmpTree(l){const u=uid,w=l.z();uid=u;return cmpKids(root,w)}
+
+const CVM=["Mundo 1 · Fundamentos","Mundo 2 · Estruturas de controle","Mundo 3 · Estruturas compostas"],CVC=["#f26b38","#d99a00","#0e9aa7"];
+const R_=String.raw;
+const CV=[
+{id:"cv04",a:4,mu:1,sk:"log",t:"Primeiros comandos: print e input",ctx:"Chat de atendimento: o robô pergunta o nome do cliente e dá boas-vindas.",
+ d:'Crie <code>nome = input("Qual é o seu nome? ")</code> e, embaixo, <code>print(f"Seja bem-vindo, {nome}!")</code>.',h:"Uma Variável e um print, nesta ordem. O input vai inteiro no valor da variável.",s:()=>P(),
+ z:()=>P(V("nome",'input("Qual é o seu nome? ")'),Pr('f"Seja bem-vindo, {nome}!"')),
+ ok:["input() para o programa e espera a pessoa digitar. O que ela digitar fica guardado em nome, e o print devolve a mensagem com o nome dentro.","Formulário, chat e terminal começam assim: pedir um dado, guardar e responder."],
+ ty:{d:"Agora sem peças: complete o programa que pergunta a cidade do cliente.",h:"Uma função pede o dado, a outra mostra na tela. No f-string, a variável vai entre chaves.",
+  code:R_`cidade = «input»("Em qual cidade você mora? ")
+«print»(f"Entregamos em {«cidade»}!")`,ok:"Você escreveu o seu primeiro programa interativo sem ajuda das peças."}},
+{id:"cv06",a:6,mu:1,sk:"log",t:"Tipos primitivos e saída de dados",ctx:"Caixa da loja: somar dois valores que a pessoa digita.",
+ d:'Crie <code>a = int(input("Primeiro número: "))</code>, <code>b = int(input("Segundo número: "))</code>, <code>soma = a + b</code> e <code>print(f"A soma é {soma}")</code>.',h:"Três Variáveis e um print. O int( ) abraça o input( ) inteiro: int(input(...)).",s:()=>P(),
+ z:()=>P(V("a",'int(input("Primeiro número: "))'),V("b",'int(input("Segundo número: "))'),V("soma","a + b"),Pr('f"A soma é {soma}"')),
+ ok:['O input sempre devolve texto. Sem o int(), "2" + "3" vira "23", porque o Python junta textos em vez de somar.',"Tudo que chega de formulário, planilha ou API vem como texto. Converter com int() e float() é rotina."],
+ ty:{d:"Complete: preço com centavos, quantidade inteira e o tipo do resultado.",h:"float é número com ponto decimal, int é número inteiro. type( ) mostra o tipo de um valor.",
+  code:R_`preco = «float»(input("Preço: "))
+qtd = «int»(input("Quantidade: "))
+total = preco «*» qtd
+print(«type»(total))  # <class 'float'>`,ok:"int, float, str e bool são os tipos primitivos. Saber o tipo de cada valor evita metade dos bugs de iniciante."}},
+{id:"cv07",a:7,mu:1,sk:"log",t:"Operadores aritméticos",ctx:"Relatório de atendimento: transformar 135 minutos de ligação em horas e minutos.",
+ d:'Com <code>minutos = 135</code> pronto, crie <code>horas = minutos // 60</code>, <code>resto = minutos % 60</code> e <code>print(f"{horas}h{resto}min")</code>.',h:"// é divisão inteira e % é o resto da divisão. Duas Variáveis e um print.",s:()=>P(V("minutos","135")),
+ z:()=>P(V("minutos","135"),V("horas","minutos // 60"),V("resto","minutos % 60"),Pr('f"{horas}h{resto}min"')),
+ ok:["135 // 60 dá 2 e 135 % 60 dá 15. Aparece 2h15min.","O resto da divisão aparece em todo lugar: par ou ímpar, parcelas, páginas de resultado."],
+ ty:{d:"Complete com o operador certo em cada linha. O comentário mostra o resultado esperado.",h:"Os operadores: + soma, - subtrai, * multiplica, / divide, // divisão inteira, % resto, ** potência.",
+  code:R_`lado = 5
+area = lado «**» 2  # 25
+media = (8 «+» 6) «/» 2  # 7.0
+sobra = 17 «%» 5  # 2
+caixas = 17 «//» 5  # 3`,ok:"Ordem de precedência: parênteses primeiro, depois **, depois * / // %, e por último + e -."}},
+{id:"cv08",a:8,mu:1,sk:"log",t:"Utilizando módulos",ctx:"Sorteio de brindes: escolher um cliente ao acaso.",
+ d:'Monte nesta ordem: <code>import random</code>, a lista <code>clientes = ["Ana", "Bia", "Caio"]</code>, <code>ganhador = random.choice(clientes)</code> e <code>print(f"Ganhou: {ganhador}")</code>.',h:"A peça Importar fica no grupo Módulos e vai primeiro, no topo do programa.",s:()=>P(),
+ z:()=>P(Im("random"),Li("clientes",'"Ana", "Bia", "Caio"'),V("ganhador","random.choice(clientes)"),Pr('f"Ganhou: {ganhador}"')),
+ ok:["import traz uma caixa de ferramentas pronta. random.choice escolhe um item ao acaso da lista.","Ninguém escreve tudo do zero: usar módulos prontos e ler a documentação deles é metade do trabalho."],
+ ty:{d:"Complete usando os módulos math e random.",h:"Duas formas: import math (e usa math.algo) ou from random import randint (e usa randint direto). sqrt é raiz quadrada, ceil arredonda para cima.",
+  code:R_`«import» math
+raiz = math.«sqrt»(81)  # 9.0
+cima = math.«ceil»(4.2)  # 5
+«from» random «import» randint
+dado = «randint»(1, 6)`,ok:"Com import math você escreve math.sqrt. Com from random import randint, escreve só randint."}},
+{id:"cv09",a:9,mu:1,sk:"log",t:"Manipulando texto",ctx:"Cadastro: o nome chegou com espaços sobrando e letras misturadas.",
+ d:'Com <code>nome = "  ana souza  "</code> pronto, crie <code>limpo = nome.strip().title()</code>, depois <code>print(limpo)</code> e <code>print(len(limpo))</code>.',h:"Uma Variável e dois print. strip() tira os espaços das pontas e title() põe maiúscula no começo de cada palavra.",s:()=>P(V("nome",'"  ana souza  "')),
+ z:()=>P(V("nome",'"  ana souza  "'),V("limpo","nome.strip().title()"),Pr("limpo"),Pr("len(limpo)")),
+ ok:["Aparece Ana Souza e depois 9: len() conta os caracteres, inclusive o espaço do meio.",'Limpar texto antes de salvar evita cliente duplicado no banco: "ana" e "Ana " viram a mesma pessoa.'],
+ ty:{d:"Complete: fatiar, procurar e dividir um e-mail.",h:"Fatiamento: texto[0] é o primeiro caractere e texto[:3] pega do começo até antes do 3. in pergunta se um pedaço existe no texto.",
+  code:R_`email = "Ana.Souza@Email.com"
+print(email.«lower»())  # ana.souza@email.com
+print(email«[0]»)  # A
+print(email«[:3]»)  # Ana
+print("@" «in» email)  # True
+partes = email.«split»("@")  # ['Ana.Souza', 'Email.com']`,ok:"Texto em Python é uma sequência: dá para fatiar, procurar e dividir, igual a uma lista."}},
+{id:"cv10",a:10,mu:1,sk:"dec",t:"Condições (if e else)",ctx:"Sorteio de times: número par vai para o azul, ímpar para o vermelho.",
+ d:'Com <code>numero = 7</code> pronto, monte <code>if numero % 2 == 0:</code> com <code>print("Time azul")</code> e um <code>else:</code> com <code>print("Time vermelho")</code>.',h:"Decisão e, logo abaixo dela (fora da caixa), o Senão. Um print dentro de cada.",s:()=>P(V("numero","7")),
+ z:()=>P(V("numero","7"),D("numero % 2 == 0",[Pr('"Time azul"')]),El([Pr('"Time vermelho"')])),
+ ok:["7 % 2 dá 1, então a pergunta dá False e entra no else: aparece Time vermelho.","O par ou ímpar com % é um dos testes mais usados em exercícios e entrevistas."],
+ ty:{d:"Complete a regra para alugar um carro. Repare nos dois-pontos e no recuo.",h:"if e else terminam com dois-pontos. Maior ou igual é >=.",
+  code:R_`idade = int(input("Idade: "))
+«if» idade «>=» 18«:»
+    print("Pode alugar")
+«else»:
+    print(f"Faltam {18 «-» idade} anos")`,ok:"Os dois-pontos e o recuo de 4 espaços dizem ao Python o que pertence a cada caminho."}},
+{id:"cv11",a:11,mu:1,sk:"log",t:"Cores no terminal",ctx:"Painel no terminal: sucesso em verde, erro em vermelho.",
+ d:R_`Com <code>status = "ok"</code> pronto, monte <code>if status == "ok":</code> com <code>print("\033[32mTudo certo\033[m")</code> e um <code>else:</code> com <code>print("\033[31mDeu erro\033[m")</code>.`,h:R_`Os códigos começam com barra invertida: \033[32m liga o verde e \033[m volta ao normal.`,s:()=>P(V("status",'"ok"')),
+ z:()=>P(V("status",'"ok"'),D('status == "ok"',[Pr(R_`"\033[32mTudo certo\033[m"`)]),El([Pr(R_`"\033[31mDeu erro\033[m"`)])),
+ ok:[R_`\033[ abre o código de cor, 32 é verde, 31 é vermelho e \033[m volta ao normal. No terminal, o texto aparece colorido.`,"O pytest usa exatamente isso: verde passou, vermelho falhou."],
+ ty:{d:"Complete as variáveis de cor e use no print.",h:"31 é vermelho, 32 é verde e m sozinho volta ao normal.",
+  code:R_`vermelho = "\033[«31»m"
+verde = "\033[«32»m"
+fim = "\033[«m»"
+print(f"{verde}Pago{«fim»}")`,ok:"Guardar as cores em variáveis deixa o código legível: ninguém precisa decorar os números."}},
+{id:"cv12",a:12,mu:2,sk:"dec",t:"Condições aninhadas",ctx:"Empréstimo: decidir pelo tamanho da parcela em relação ao salário.",
+ d:'Com <code>salario = 3000</code> e <code>parcela = 1200</code> prontos: <code>if parcela <= salario * 0.3:</code> com <code>print("Aprovado")</code>; <code>elif parcela <= salario * 0.5:</code> com <code>print("Análise manual")</code>; <code>else:</code> com <code>print("Negado")</code>.',h:"Três caixas no Programa, uma embaixo da outra: Decisão, Senão se e Senão.",s:()=>P(V("salario","3000"),V("parcela","1200")),
+ z:()=>P(V("salario","3000"),V("parcela","1200"),D("parcela <= salario * 0.3",[Pr('"Aprovado"')]),Ei("parcela <= salario * 0.5",[Pr('"Análise manual"')]),El([Pr('"Negado"')])),
+ ok:["1200 passa de 30% (900) mas cabe em 50% (1500): aparece Análise manual. O Python para no primeiro caminho verdadeiro.","Crédito, frete e nível de cliente são faixas: if, elif e else."],
+ ty:{d:"Agora um if dentro de outro if: aluguel de carro precisa de idade e CNH.",h:"O if de dentro fica recuado 4 espaços a mais. True começa com maiúscula.",
+  code:R_`idade = 25
+tem_cnh = «True»
+if idade >= 18:
+    «if» tem_cnh:
+        print("Pode alugar")
+    «else»:
+        print("Precisa de CNH")
+«else»:
+    print("Menor de idade")`,ok:"Condição aninhada é if dentro de if: o de dentro só é perguntado quando o de fora deu verdade."}},
+{id:"cv13",a:13,mu:2,sk:"rep",t:"Repetição com for",ctx:"Contagem regressiva para a promoção relâmpago.",
+ d:'Monte <code>for c in range(10, 0, -1):</code> com <code>print(c)</code> dentro e, depois do for, <code>print("Promoção liberada!")</code>.',h:"No campo da lista da Repetição, escreva range(10, 0, -1). O segundo print fica fora da caixa.",s:()=>P(),
+ z:()=>P(Fo("c","range(10, 0, -1)",[Pr("c")]),Pr('"Promoção liberada!"')),
+ ok:["range(10, 0, -1) começa no 10, para antes do 0 e anda de -1 em -1. O print de fora roda uma vez só, no fim.","range aparece quando você precisa repetir um número certo de vezes: tentativas, páginas de uma API, linhas de relatório."],
+ ty:{d:"Complete a tabuada.",h:"range(1, 11) vai de 1 até 10: o último número fica de fora.",
+  code:R_`n = int(input("Tabuada do: "))
+«for» i «in» «range»(1, «11»):
+    print(f"{n} x {i} = {n «*» i}")`,ok:"Lembre: o range para antes do número final. Para chegar no 10, escreva 11."}},
+{id:"cv14",a:14,mu:2,sk:"rep",t:"Repetição com while",ctx:"Cofrinho: guardar R$ 50 por mês até juntar R$ 300.",
+ d:'Com <code>saldo = 0</code> e <code>meses = 0</code> prontos: <code>while saldo < 300:</code> com <code>saldo = saldo + 50</code> e <code>meses = meses + 1</code> dentro; depois, <code>print(f"Juntou em {meses} meses")</code>.',h:"Duas Variáveis dentro do Enquanto e o print fora dele.",s:()=>P(V("saldo","0"),V("meses","0")),
+ z:()=>P(V("saldo","0"),V("meses","0"),W("saldo < 300",[V("saldo","saldo + 50"),V("meses","meses + 1")]),Pr('f"Juntou em {meses} meses"')),
+ ok:["Aparece Juntou em 6 meses. O while não sabe quantas voltas vai dar: repete até a condição ficar falsa.","Use while quando não dá para saber o número de voltas: esperar uma resposta, tentar de novo, ler até acabar."],
+ ty:{d:"Complete: pedir a senha até acertar.",h:"!= quer dizer diferente. A senha é pedida dentro do while.",
+  code:R_`senha = ""
+«while» senha «!=» "1234":
+    senha = «input»("Senha: ")
+print("Acesso liberado")`,ok:"Sem o input dentro do while, a senha nunca mudaria e o loop seria infinito."}},
+{id:"cv15",a:15,mu:2,sk:"rep",t:"Interrompendo repetições",ctx:"Caixa registradora: somar preços até o operador digitar 0.",
+ d:'Com <code>total = 0</code> pronto: <code>while True:</code> com <code>preco = float(input("Preço: "))</code>, <code>if preco == 0:</code> com <code>break</code> dentro, e <code>total = total + preco</code>. Depois do while, <code>print(f"Total: R$ {total}")</code>.',h:"Dentro do Enquanto vão três peças, nesta ordem: Variável preco, Decisão (com o break dentro) e Variável total.",s:()=>P(V("total","0")),
+ z:()=>P(V("total","0"),W("True",[V("preco",'float(input("Preço: "))'),D("preco == 0",[Bk()]),V("total","total + preco")]),Pr('f"Total: R$ {total}"')),
+ ok:["while True repete para sempre e o break é a saída: quando o preço é 0, ele sai na hora e pula para o print.","Menus de terminal e robôs que esperam mensagens usam esse padrão: repete até aparecer o sinal de parar."],
+ ty:{d:"Complete: contar números até a pessoa digitar 999.",h:"+= 1 é o atalho de cont = cont + 1.",
+  code:R_`cont = 0
+while «True»:
+    n = int(input("Número (999 para parar): "))
+    if n == 999:
+        «break»
+    cont «+=» 1
+print(f"Você digitou {cont} números")`,ok:"O 999 é o flag de parada: ele não entra na contagem porque o break vem antes do cont += 1."}},
+{id:"cv16",a:16,mu:3,sk:"est",t:"Tuplas",ctx:"Cardápio fixo: os lanches não mudam, então ficam numa tupla.",
+ d:'Crie <code>lanches = ("X-Burguer", "Misto", "Hot dog")</code>, depois <code>for lanche in lanches:</code> com <code>print(lanche)</code> dentro e, fora, <code>print(len(lanches))</code>.',h:"A tupla é uma Variável com o valor entre parênteses. O print(len(...)) fica fora da Repetição.",s:()=>P(),
+ z:()=>P(V("lanches",'("X-Burguer", "Misto", "Hot dog")'),Fo("lanche","lanches",[Pr("lanche")]),Pr("len(lanches)")),
+ ok:["Tupla é como lista, mas com parênteses e imutável: depois de criada, não dá para trocar, tirar nem pôr item. len() conta 3.","Use tupla para o que não deve mudar: dias da semana, estados do Brasil, coordenadas."],
+ ty:{d:"Complete: ler itens de uma tupla.",h:"[-1] é o último item. index() diz a posição de um valor.",
+  code:R_`cores = «(»"azul", "verde", "vermelho"«)»
+print(cores«[0]»)  # azul
+print(cores«[-1]»)  # vermelho
+print("verde" «in» cores)  # True
+print(cores.«index»("verde"))  # 1`,ok:"Tupla tem leitura igual à lista. A diferença é que ela não muda."}},
+{id:"cv17",a:17,mu:3,sk:"est",t:"Listas, parte 1",ctx:"Fila do suporte: entra chamado, sai chamado resolvido.",
+ d:'Com <code>chamados = []</code> pronto: <code>chamados.append("Senha bloqueada")</code>, <code>chamados.append("Boleto")</code>, <code>chamados.remove("Senha bloqueada")</code> e <code>print(chamados)</code>.',h:"Três peças Chamada e um print.",s:()=>P(Li("chamados","")),
+ z:()=>P(Li("chamados",""),C('chamados.append("Senha bloqueada")'),C('chamados.append("Boleto")'),C('chamados.remove("Senha bloqueada")'),Pr("chamados")),
+ ok:["append põe no fim e remove tira pelo valor. Sobra ['Boleto']. Lista é mutável, ao contrário da tupla.","Fila de tarefas, carrinho, lista de e-mails: lista sendo alterada o tempo todo."],
+ ty:{d:"Complete com o método ou a função certa. O comentário mostra o resultado.",h:"insert põe numa posição, sort ordena, pop tira o último, max acha o maior e len conta.",
+  code:R_`notas = [7, 5, 9]
+notas.«insert»(0, 10)  # [10, 7, 5, 9]
+notas.«sort»()  # [5, 7, 9, 10]
+maior = «max»(notas)  # 10
+print(«len»(notas))  # 4
+notas.«pop»()  # tira o 10 do fim`,ok:"Método vem depois do ponto (notas.sort()). Função recebe a lista nos parênteses (len(notas))."}},
+{id:"cv18",a:18,mu:3,sk:"est",t:"Listas, parte 2",ctx:"Cadastro: cada cliente é uma lista [nome, idade] dentro de uma lista maior.",
+ d:'Com <code>clientes = [["Ana", 30], ["Caio", 17]]</code> pronto: <code>for c in clientes:</code> com <code>if c[1] >= 18:</code> e <code>print(c[0])</code> dentro.',h:"c[0] é o nome e c[1] é a idade de cada cliente. A Decisão fica dentro da Repetição.",s:()=>P(Li("clientes",'["Ana", 30], ["Caio", 17]')),
+ z:()=>P(Li("clientes",'["Ana", 30], ["Caio", 17]'),Fo("c","clientes",[D("c[1] >= 18",[Pr("c[0]")])])),
+ ok:["A cada volta, c é uma lista pequena: ['Ana', 30]. c[1] é a idade. Só aparece Ana.","Lista de listas é como uma tabela: cada linha é um registro, cada posição é uma coluna."],
+ ty:{d:"Complete: guardar uma cópia e ler dentro da lista composta.",h:"[:] faz uma cópia da lista. Para ler dentro da lista de dentro, use dois colchetes.",
+  code:R_`dados = []
+pessoa = ["Bia", 25]
+dados.«append»(pessoa«[:]»)  # guarda uma cópia
+pessoa.clear()  # a cópia não é apagada
+print(dados«[0][0]»)  # Bia`,ok:"Sem o [:], dados guardaria a mesma lista, e o clear() apagaria lá dentro também. Essa pegadinha cai em entrevista."}},
+{id:"cv19",a:19,mu:3,sk:"est",t:"Dicionários",ctx:"Ficha do carro alugado.",
+ d:'Com o dicionário <code>carro</code> pronto: <code>print(carro["modelo"])</code> e depois <code>for k in carro:</code> com <code>print(f"{k}: {carro[k]}")</code> dentro.',h:"Um print no Programa e uma Repetição com outro print dentro.",s:()=>P(Di("carro",'"modelo": "Onix", "placa": "ABC1D23", "km": 15000')),
+ z:()=>P(Di("carro",'"modelo": "Onix", "placa": "ABC1D23", "km": 15000'),Pr('carro["modelo"]'),Fo("k","carro",[Pr('f"{k}: {carro[k]}"')])),
+ ok:["O for num dicionário passa pelas chaves. carro[k] pega o valor de cada uma.","Dicionário é o formato do JSON: a resposta de quase toda API chega assim."],
+ ty:{d:"Complete: criar, apagar e percorrer chave e valor.",h:"Para criar uma chave, atribua: carro[\"cor\"] = .... del apaga e .items() entrega chave e valor juntos.",
+  code:R_`carro = {"modelo": "Onix", "km": 15000}
+carro«["cor"]» = "prata"  # cria a chave
+«del» carro["km"]  # apaga a chave
+for chave, valor in carro.«items»():
+    print(f"{chave}: {valor}")`,ok:".keys() dá as chaves, .values() os valores e .items() os dois juntos."}},
+{id:"cv20",a:20,mu:3,sk:"fun",t:"Funções, parte 1",ctx:"Recibo: o cabeçalho com linhas se repete em vários lugares, então vira função.",
+ d:'Crie <code>def mostrar(msg):</code> com três prints dentro: <code>print("-" * 30)</code>, <code>print(msg)</code> e <code>print("-" * 30)</code>. Depois, fora dela, a Chamada <code>mostrar("Recibo")</code>.',h:"Função no Programa com três print dentro. A Chamada fica fora, embaixo da função.",s:()=>P(),
+ z:()=>P(F("mostrar","msg",[Pr('"-" * 30'),Pr("msg"),Pr('"-" * 30')]),C('mostrar("Recibo")')),
+ ok:['A função só trabalha quando é chamada. mostrar("Recibo") manda "Recibo" para dentro do parâmetro msg.',"Código repetido vira função: se precisar mudar, você muda num lugar só."],
+ ty:{d:"Complete a definição e a chamada.",h:"Toda função começa com def, e chamar é escrever o nome com os valores entre parênteses.",
+  code:R_`«def» somar(a, b)«:»
+    s = a + b
+    print(f"Soma: {s}")
+
+«somar»(4, 5)  # Soma: 9`,ok:"a e b são os parâmetros. Na chamada, 4 vai para a e 5 vai para b, na ordem."}},
+{id:"cv21",a:21,mu:3,sk:"fun",t:"Funções, parte 2",ctx:"Calculadora de desconto com taxa padrão de 10%.",
+ d:'Crie <code>def desconto(preco, taxa=10):</code> com <code>return preco - preco * taxa / 100</code>. Depois <code>valor = desconto(200)</code> e <code>print(valor)</code>.',h:"Nos parâmetros escreva preco, taxa=10. Dentro, uma peça return.",s:()=>P(),
+ z:()=>P(F("desconto","preco, taxa=10",[R("preco - preco * taxa / 100")]),V("valor","desconto(200)"),Pr("valor")),
+ ok:["taxa=10 é um valor padrão: quem não informa a taxa ganha 10%. desconto(200) devolve 180.0.","Função que devolve valor com return dá para testar e reaproveitar: é o que separa script de código profissional."],
+ ty:{d:"Complete: docstring, retorno e ajuda.",h:"A docstring fica entre três aspas duplas. help( ) mostra essa explicação.",
+  code:R_`def eh_par(n):
+    «"""»Diz se o número é par.«"""»
+    «return» n % 2 == 0
+
+print(«eh_par»(8))  # True
+«help»(eh_par)  # mostra a docstring`,ok:"Docstring é a explicação da função escrita dentro dela. Quem usar seu código vai agradecer."}},
+{id:"cv22",a:22,mu:3,sk:"fun",t:"Módulos e pacotes",ctx:"Organizar o código: a função de preço mora no arquivo moeda.py e o programa principal importa.",
+ d:'No programa principal: <code>from moeda import aumentar</code>, depois <code>preco = 100</code> e <code>print(aumentar(preco, 10))</code>.',h:"Use a peça “Importar de” do grupo Módulos, no topo.",s:()=>P(),
+ z:()=>P(Fr("moeda","aumentar"),V("preco","100"),Pr("aumentar(preco, 10)")),
+ ok:["from moeda import aumentar busca a função no arquivo moeda.py, que fica na mesma pasta.","Projeto de verdade é dividido em vários arquivos e pastas (pacotes), cada um cuidando de uma coisa."],
+ ty:{d:"Agora escreva os dois arquivos.",h:"No módulo, defina e retorne. No principal, importe o módulo e use módulo.função.",
+  code:R_`# arquivo moeda.py
+«def» aumentar(preco, taxa):
+    «return» preco + preco * taxa / 100
+
+# arquivo main.py
+«import» moeda
+print(moeda.«aumentar»(100, 10))  # 110.0`,ok:"Com import moeda, você usa moeda.aumentar. Uma pasta com vários módulos e um __init__.py vira um pacote."}},
+{id:"cv23",a:23,mu:3,sk:"err",t:"Tratamento de erros",ctx:"Formulário de idade: se a pessoa digitar letras, o programa não pode cair.",
+ d:'Monte <code>try:</code> com <code>idade = int(input("Idade: "))</code> e <code>print(f"Ano que vem: {idade + 1}")</code> dentro; logo abaixo, <code>except ValueError:</code> com <code>print("Digite só números")</code>.',h:"O except fica logo abaixo da caixa do try, fora dela.",s:()=>P(),
+ z:()=>P(Tr([V("idade",'int(input("Idade: "))'),Pr('f"Ano que vem: {idade + 1}"')]),Ex("ValueError",[Pr('"Digite só números"')])),
+ ok:['Se a pessoa digitar "abc", o int() dá ValueError. Em vez de cair, o programa pula para o except e mostra a mensagem.',"Toda entrada de usuário e toda chamada de API pode falhar. Tratar o erro é o que deixa o sistema de pé."],
+ ty:{d:"Complete: dois erros diferentes e um bloco que roda sempre.",h:"Dividir por zero dá ZeroDivisionError, texto que não vira número dá ValueError, e finally roda com erro ou sem erro.",
+  code:R_`try:
+    a = int(input("A: "))
+    b = int(input("B: "))
+    print(a / b)
+except «ZeroDivisionError»:
+    print("Não dá para dividir por zero")
+except «ValueError»:
+    print("Digite números")
+«finally»:
+    print("Fim do cálculo")`,ok:"Você fechou os três mundos do curso. Próximo passo fora daqui: Git, e depois orientação a objetos."}}
+];
+const cvL=()=>CV[S.cv];
+const blanks=c=>{const o=[];c.replace(/«([^»]*)»/g,(m,a)=>{o.push(a.split("|"));return m});return o};
+function renderType(){const l=cvL();let i=0;
+ const html=l.ty.code.split("\n").map(line=>`<div class="tl">${line.split(/(«[^»]*»)/).map(p=>{if(p[0]!=="«")return esc(p);const a=p.slice(1,-1).split("|")[0],n=i++;return `<input class="blank" data-b="${n}" style="--w:${Math.max(2,a.length)}" aria-label="lacuna ${n+1}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="next">`}).join("")||" "}</div>`).join("");
+ $("tycode").innerHTML=html;$("tyd").textContent=l.ty.d}
+function showType(){S.cst=1;fails=0;$("fb").hidden=true;$("app").hidden=true;$("type").hidden=false;renderType();header();persist();
+ const f=$("tycode").querySelector(".blank");if(f)setTimeout(()=>f.focus({preventScroll:true}),50)}
+function checkType(){const l=cvL(),bs=blanks(l.ty.code),ins=[...$("tycode").querySelectorAll(".blank")];let bad=null;
+ ins.forEach((inp,i)=>{const ok=bs[i].some(a=>nz(a)===nz(inp.value));inp.classList.toggle("bad",!ok);inp.classList.toggle("good",ok);if(!ok&&bad===null)bad=i});
+ if(bad!==null){fails++;S.streak=0;S.miss[l.sk]=(S.miss[l.sk]||0)+1;header();persist();const v=ins[bad].value.trim(),w=bs[bad][0];
+  const x=X(v?kindOf(v,w,"val"):"falta",v?`Na lacuna ${bad+1} você escreveu ${v}.`:`A lacuna ${bad+1} está vazia.`,fails>=2?`O certo ali é: ${w}`:`Releia o pedido e a linha inteira. Dica: ${l.ty.h}`);
+  fbNo(x);ins[bad].focus({preventScroll:true});return}
+ S.streak++;S.hit[l.sk]=(S.hit[l.sk]||0)+1;const first=!S.cvd.includes(l.id);if(first){S.cvd.push(l.id);S.xp+=15}header();persist();
+ fbOk(first?"Aula concluída! +15 XP":"Certinho de novo!",[l.ty.ok],S.cv<CV.length-1?"Próxima aula →":"Ver a trilha")}
+function cvGo(i){S.cv=i;S.cst=0;loadTask()}
+const ytq=l=>`https://www.youtube.com/results?search_query=${encodeURIComponent(`curso em video python aula ${String(l.a).padStart(2,"0")} ${l.t.split(":")[0]}`)}`;
+
+/* ---------- motor do jogo ---------- */
+const cur=()=>S.mode==="C"?CV[S.cv]:S.mode==="T"&&S.tr?{...G[S.tr.g].b(S.tr.p),sk:G[S.tr.g].sk}:L[S.cur];
+function newTrain(){const pool=G.map((g,i)=>i).filter(i=>S.tf==="all"||G[i].sk===S.tf);const ps=pool.length?pool:G.map((g,i)=>i);let g,n=0;do{g=pick(ps);n++}while(S.tr&&ps.length>1&&g===S.tr.g&&n<20);S.tr={g,p:G[g].mk()}}
+function save(){hist.push(JSON.stringify({root,uid}));if(hist.length>60)hist.shift();$("undo").disabled=false}
+function say(html,kind){const m=$("msg");m.className="msg "+(kind||"");m.innerHTML=html}
+function boxHtml(n){
+ if(n.t==="prog")return `<div class="box prog"><div class="hd"><span class="kind">Programa</span><span class="ln">arquivo.py</span></div><div class="kids">${n.ch.map(boxHtml).join("")}<button type="button" class="slot" data-to="0">+ colocar aqui</button></div></div>`;
+ const t=T[n.t],ph={p:"parâmetros",args:"valores",items:"itens",err:"tipo do erro"};
+ const ln=t.tpl.map(p=>{if(p[0]==="@"){const k=p.slice(1),v=String(n[k]??"");return `<input data-id="${n.id}" data-k="${k}" value="${esc(v)}" size="${Math.max(v?3:(ph[k]||"").length||3,v.length+1)}" placeholder="${ph[k]||""}" aria-label="${k} do ${t.n}" spellcheck="false" autocapitalize="off" autocomplete="off">`}return esc(p==="#cls"?clsName(n):p)}).join("");
+ return `<div class="box${t.box?"":" leaf"}" style="--c:${t.c}"><div class="hd"><button type="button" class="kind" data-info="${n.id}">${t.n}</button><span class="ln">${ln}</span><button type="button" class="x" data-del="${n.id}" aria-label="apagar ${t.n}">×</button></div>${t.box?`<div class="kids">${n.ch.map(boxHtml).join("")}<button type="button" class="slot" data-to="${n.id}">+ colocar aqui</button></div>`:""}</div>`}
+function codeLines(n,d,out){
+ if(n.t==="prog"){n.ch.forEach(k=>codeLines(k,0,out));return out}
+ const pad=`style="padding-left:${d*4}ch"`;
+ if(S.com)out.push(`<div class="cl cm" ${pad}># ${esc(explain(n))}</div>`);
+ out.push(`<div class="cl" ${pad}><span style="--c:${T[n.t].c}">${esc(lineText(n))}</span></div>`);
+ if(T[n.t].box){if(!n.ch.length)out.push(`<div class="cl cm" style="padding-left:${(d+1)*4}ch">pass  # caixa vazia</div>`);n.ch.forEach(k=>codeLines(k,d+1,out))}
+ if(n.t==="cls"||n.t==="fun")out.push(`<div class="gap"></div>`);return out}
+function plainCode(tree){const o=[];const w=(n,d)=>{o.push("    ".repeat(d)+lineText(n,tree));if(T[n.t].box){if(!n.ch.length)o.push("    ".repeat(d+1)+"pass");n.ch.forEach(k=>w(k,d+1))}if((n.t==="cls"||n.t==="fun")&&d===0)o.push("")};tree.ch.forEach(k=>w(k,0));return o.join("\n").trim()}
+function renderCode(){const o=codeLines(root,0,[]);$("code").innerHTML=o.length?o.join(""):'<div class="cl cm"># o programa está vazio: escolha uma peça</div>'}
+function marks(){document.querySelectorAll(".slot").forEach(s=>{s.classList.remove("can","cant");if(!sel)return;s.classList.add(why(sel,chain(+s.dataset.to))?"cant":"can")})}
+function persist(){if(S.mode==="F")S.free={root,uid};try{localStorage.setItem("monte-py4",JSON.stringify(S))}catch(e){}}
+function render(){$("board").innerHTML=boxHtml(root);renderCode();marks();persist()}
+function header(){
+ $("xp").textContent=`${S.xp} XP`;$("streak").textContent=`${S.streak} seguidos`;renderProg();
+ $("path").innerHTML=S.mode==="C"?CV.map((l,i)=>`${i===0||CV[i-1].mu!==l.mu?`<span class="lvl" style="--c:${CVC[l.mu-1]}">${CVM[l.mu-1]}</span>`:""}<button type="button" class="dot${S.cvd.includes(l.id)?" done":""}${i===S.cv?" cur":""}" data-c="${i}" aria-label="Aula ${l.a}: ${esc(l.t)}">${S.cvd.includes(l.id)?"✓":String(l.a).padStart(2,"0")}</button>`).join(""):L.map((l,i)=>`${i===0||L[i-1].m!==l.m?`<span class="lvl" style="--c:${M[l.m][1]}">${M[l.m][0]}</span>`:""}<button type="button" class="dot${S.done.includes(l.id)?" done":""}${i===S.cur?" cur":""}" data-l="${i}" aria-label="Lição ${i+1}: ${esc(l.t)}">${S.done.includes(l.id)?"✓":i+1}</button>`).join("");
+ $("chips").innerHTML=[["all","Tudo misturado"],...SK.map(s=>[s.k,s.n])].map(([k,n])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${S.tf===k}">${esc(n)}</button>`).join("");
+ if(S.mode==="P"||S.mode==="F")return;const l=cur();
+ if(S.mode==="C"){const a=String(l.a).padStart(2,"0");$("lnum").textContent=`${CVM[l.mu-1].split(" · ")[0]} · Aula ${a} · ${S.cst?"Etapa 2 de 2: digitar":"Etapa 1 de 2: montar"}${S.cvd.includes(l.id)?" · concluída":""}`;$("barfill").style.width=`${S.cvd.length/CV.length*100}%`;
+  $("ltitle").textContent=`Aula ${a}: ${l.t}`;$("lctx").innerHTML=`<b>Tarefa:</b> ${esc(l.ctx)}`;$("ltext").innerHTML=(S.cst?"Agora sem peças: complete as lacunas digitando o código e toque em Verificar.":l.d)+` <a class="yt" href="${ytq(l)}" target="_blank" rel="noopener">▶ Ver a aula ${a} no YouTube</a>`;return}
+ if(S.mode==="T"){$("lnum").textContent=`Treino nº ${S.trn+1} · ${SK.find(s=>s.k==l.sk).n}`;$("barfill").style.width=`${Math.min(100,S.trn)}%`}
+ else{$("lnum").textContent=`${M[l.m][0]} · Lição ${S.cur+1} de ${L.length}${S.done.includes(l.id)?" · concluída":""}`;$("barfill").style.width=`${S.done.length/L.length*100}%`}
+ $("ltitle").textContent=l.t;$("lctx").innerHTML=`<b>Tarefa:</b> ${esc(l.ctx)}`;$("ltext").innerHTML=l.d}
+function loadTask(keepBoard){$("type").hidden=true;$("app").hidden=S.mode==="P";sel=null;pre=null;pressed();hist=[];fails=0;$("undo").disabled=true;if(!keepBoard){uid=1;root=cur().s()}$("fb").hidden=true;header();render();say("Escolha uma peça, depois toque em “+ colocar aqui”. Toque no nome colorido de uma caixa (com o ?) para ver o que ela faz.","info")}
+function fbOk(title,paras,btn){const f=$("fb");f.hidden=false;f.className="fb ok";
+ f.innerHTML=`<div><b class="h">${esc(title)}</b><p>${esc(paras[0])}</p>${paras[1]?`<span class="lb">No trabalho de verdade</span><p style="margin-top:2px">${esc(paras[1])}</p>`:""}</div><button class="btn go" id="next" type="button">${btn?esc(btn):S.mode==="T"?"Próximo exercício →":S.cur<L.length-1?"Continuar →":"Ver a régua"}</button>`;$("next").focus()}
+function fbNo(x){const e=E[x.k]||E.valor,f=$("fb");f.hidden=false;f.className="fb no";
+ f.innerHTML=`<div><b class="h">Ainda não: ${esc(e.t.toLowerCase())}</b><dl><dt>O que aconteceu</dt><dd>${esc(x.o)}</dd><dt>Por quê</dt><dd>${esc(e.p)}</dd><dt>Como consertar</dt><dd>${esc(x.f)}</dd>${x.py?`<dt>Se você rodasse</dt><dd><pre>${esc(x.py)}</pre></dd>`:""}</dl></div>${fails>=2?`<div class="fa"><button class="btn" id="sol" type="button">Ver a resposta</button></div>`:""}`}
+function pressed(){document.querySelectorAll(".pc").forEach(p=>p.setAttribute("aria-pressed",String(!!sel&&p.dataset.t===sel&&(p.dataset.pre||null)===pre)))}
+function setMode(m){S.mode=m;[["L","tabL"],["C","tabC"],["T","tabT"],["F","tabF"],["P","tabP"]].forEach(([k,id])=>$(id).setAttribute("aria-selected",String(m===k)));
+ $("trail").hidden=m!=="L"&&m!=="C";$("type").hidden=true;$("lcard").hidden=m==="F"||m==="P";$("free").hidden=m!=="F";$("newx").hidden=m!=="T";$("chips").hidden=m!=="T";$("app").hidden=m==="P";$("prog").hidden=m!=="P";
+ if(m==="L")loadTask();else if(m==="C"){if(!(S.cv>=0&&S.cv<CV.length))S.cv=0;loadTask();if(S.cst===1)showType()}else if(m==="T"){if(!S.tr||!G[S.tr.g])newTrain();loadTask()}
+ else if(m==="F"){sel=null;pressed();hist=[];$("undo").disabled=true;if(S.free&&S.free.root){root=S.free.root;uid=S.free.uid}else{uid=1;root=P()}header();render();say("Modo livre: monte o que quiser. Toque no nome colorido de uma caixa para ver o que ela faz.","info")}
+ else{header();persist()}}
+const groups=[...new Set(Object.values(T).map(t=>t.g))];
+$("pal").innerHTML=groups.map(g=>`<div class="t">${g}</div>`+Object.entries(T).filter(([,t])=>t.g===g).map(([k,t])=>`<button type="button" class="pc" data-t="${k}" aria-pressed="false" style="--c:${t.c}">${t.n}<code>${esc(t.code)}</code></button>`+(k==="met"?`<button type="button" class="pc" data-t="met" data-pre="__init__" aria-pressed="false" style="--c:${t.c}">Método __init__<code>def __init__(self, ...):</code></button>`:"")).join("")).join("");
+$("guide").innerHTML=Object.values(T).map(t=>`<div class="rule" style="--c:${t.c}"><div class="rh"><b>${t.n}</b><code>${esc(t.code)}</code></div><dl><dt>Onde fica</dt><dd>${t.where}</dd><dt>O que cabe dentro</dt><dd>${t.inside}</dd><dt>Use quando</dt><dd>${t.when}</dd></dl><details><summary>O que é?</summary><p>${esc(t.more)}</p><pre>${esc(t.ex)}</pre></details></div>`).join("");
+$("pal").addEventListener("click",e=>{const b=e.target.closest(".pc");if(!b)return;const np=b.dataset.pre||null;if(sel===b.dataset.t&&pre===np){sel=null;pre=null}else{sel=b.dataset.t;pre=np}pressed();marks();
+ say(sel?`<b>${pre?"Método "+pre:T[sel].n} na mão.</b> ${T[sel].where} Os espaços verdes mostram onde pode colocar.`:"Peça solta. Escolha outra quando quiser.")});
+$("board").addEventListener("click",e=>{
+ const inf=e.target.closest("[data-info]");if(inf){const n=all(root).find(k=>k.id===+inf.dataset.info);if(n)say(`<b>${T[n.t].n}:</b> <code>${esc(lineText(n))}</code><br>${esc(explain(n))}<br><span style="color:var(--soft)">${esc(T[n.t].more)}</span>`,"info");return}
+ const del=e.target.closest("[data-del]");
+ if(del){const id=+del.dataset.del,c=chain(id),p=c[c.length-2],n=c[c.length-1];save();p.ch=p.ch.filter(k=>k.id!==id);render();say(`<b>${T[n.t].n} apagado.</b> Tudo o que estava dentro saiu junto. Use Desfazer se foi sem querer.`);return}
+ const s=e.target.closest(".slot");if(!s)return;
+ if(!sel){say("<b>Primeiro escolha uma peça</b> na lista de peças, depois toque aqui.");return}
+ const anc=chain(+s.dataset.to),w=why(sel,anc);
+ if(w){say(`<b>Não pode aqui.</b> ${w}`,"no");s.classList.remove("shake");void s.offsetWidth;s.classList.add("shake");return}
+ save();const n=mk(sel,pre?{name:pre}:null);pre=null;if(sel==="obj"){const c=classes();n.ref=c[c.length-1].id}
+ anc[anc.length-1].ch.push(n);sel=null;pressed();render();say(`<b>Encaixou!</b> ${esc(explain(n))} Toque nos campos da caixa para mudar nomes e valores.`,"ok")});
+$("board").addEventListener("input",e=>{const i=e.target.closest("input[data-id]");if(!i)return;let v=i.value;
+ if(IDF.includes(i.dataset.k)){const c=v.replace(/[^A-Za-z0-9_]/g,"").replace(/^[0-9]+/,"");if(c!==v){i.value=c;v=c}}
+ i.size=Math.max(3,v.length+1);const n=all(root).find(k=>k.id===+i.dataset.id);if(!n)return;n[i.dataset.k]=v;renderCode();persist()});
+$("board").addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const n=all(root).find(k=>k.id===+i.dataset.id);if(n&&IDF.includes(i.dataset.k)&&!n[i.dataset.k]){n[i.dataset.k]="x";i.value="x"}if(n&&n.t==="cls")render()});
+$("undo").addEventListener("click",()=>{const s=hist.pop();if(!s)return;const o=JSON.parse(s);root=o.root;uid=o.uid;render();say("Voltei um passo.");$("undo").disabled=!hist.length});
+$("check").addEventListener("click",()=>{if(S.mode==="C"&&S.cst===1){checkType();return}const l=cur();let w;try{w=l.c?l.c():cmpTree(l)}catch(err){w=X("falta","Alguma peça do começo sumiu.","Toque em Recomeçar e tente de novo.")}
+ if(w){if(typeof w==="string")w=X("valor",w,"Confira o pedido da tarefa.");fails++;S.streak=0;S.miss[l.sk]=(S.miss[l.sk]||0)+1;header();persist();fbNo(w);return}
+ S.streak++;S.hit[l.sk]=(S.hit[l.sk]||0)+1;
+ if(S.mode==="T"){S.trn++;S.xp+=5;S.tc[l.sk]=(S.tc[l.sk]||0)+1;header();persist();fbOk(S.trn%10===0?`Muito bem! +5 XP · ${S.trn} treinos feitos!`:"Muito bem! +5 XP",l.ok);return}
+ if(S.mode==="C"){header();persist();fbOk("Estrutura certa! Agora digite.",l.ok,"Agora digite →");return}
+ const first=!S.done.includes(l.id);if(first){S.done.push(l.id);S.xp+=l.m>=6?20:10}header();persist();fbOk(first?`Muito bem! +${l.m>=6?20:10} XP`:"Certinho de novo!",l.ok)});
+$("fb").addEventListener("click",e=>{
+ if(e.target.closest("#sol")&&S.mode==="C"&&S.cst===1){const l=cvL(),code=l.ty.code.replace(/«([^»|]*)[^»]*»/g,"$1");e.target.closest(".fa").outerHTML=`<div style="flex-basis:100%"><span class="lb">O código completo</span><pre class="sol">${esc(code)}</pre><p>Digite nas lacunas e toque em Verificar. Digitar o código certo também ensina.</p></div>`;return}
+ if(e.target.closest("#sol")){const l=cur(),u=uid,code=plainCode(l.z());uid=u;e.target.closest(".fa").outerHTML=`<div style="flex-basis:100%"><span class="lb">Uma resposta certa</span><pre class="sol">${esc(code)}</pre><p>Monte igual no quadro e toque em Verificar. Ler e copiar código certo também ensina.</p></div>`;return}
+ if(!e.target.closest("#next"))return;
+ if(S.mode==="T"){newTrain();loadTask();return}
+ if(S.mode==="C"){if(S.cst===0)showType();else if(S.cv<CV.length-1){cvGo(S.cv+1);$("lcard").scrollIntoView({block:"start"})}else{$("fb").hidden=true;$("trail").scrollIntoView({block:"start"})}return}
+ if(S.cur<L.length-1){S.cur++;loadTask()}else setMode("P")});
+$("hint").addEventListener("click",()=>{const f=$("fb");f.hidden=false;f.className="fb tip";f.innerHTML=`<div><b class="h">Dica</b><p>${esc(S.mode==="C"&&S.cst===1?cvL().ty.h:cur().h)}</p></div>`});
+$("restart").addEventListener("click",()=>{if(S.mode==="C"&&S.cst===1){$("fb").hidden=true;renderType();return}loadTask()});
+$("newx").addEventListener("click",()=>{newTrain();loadTask()});
+$("path").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d&&d.dataset.c!=null){cvGo(+d.dataset.c);return}if(d){S.cur=+d.dataset.l;loadTask()}});
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;S.tf=c.dataset.f;newTrain();loadTask()});
+$("tabL").addEventListener("click",()=>setMode("L"));$("tabT").addEventListener("click",()=>setMode("T"));$("tabC").addEventListener("click",()=>setMode("C"));$("tabF").addEventListener("click",()=>setMode("F"));$("tabP").addEventListener("click",()=>setMode("P"));$("jrBtn").addEventListener("click",()=>setMode("P"));
+$("prog").addEventListener("click",e=>{const g=e.target.closest("[data-go]"),t=e.target.closest("[data-tr]");
+ if(g){S.cur=L.findIndex(l=>l.id===g.dataset.go);setMode("L");$("lcard").scrollIntoView({block:"start"})}
+ if(t){S.tf=t.dataset.tr;S.tr=null;newTrain();setMode("T");$("lcard").scrollIntoView({block:"start"})}});
+$("prog").addEventListener("change",e=>{const c=e.target.closest("[data-x]");if(!c)return;S.ext[c.dataset.x]=c.checked;if(!c.checked)delete S.ext[c.dataset.x];persist();renderProg()});
+$("com").addEventListener("change",e=>{S.com=e.target.checked;renderCode();persist()});
+$("ex").addEventListener("click",()=>{save();const c=Cl("Usuario",[Me("__init__","nome, senha",[At("nome","nome"),At("senha","senha")]),Me("senha_confere","tentativa",[D("self.senha == tentativa",[R("True")]),El([R("False")])])]);
+ root=P(c,Ob("artur",'"artur", "1234"',c),Ob("ana",'"ana", "abcd"',c),Li("usuarios","artur, ana"),Fo("usuario","usuarios",[Pr("usuario.nome")]));render();say("<b>Exemplo pronto:</b> o login com a classe Usuario, dois objetos, uma lista e uma repetição.","ok")});
+$("clear").addEventListener("click",()=>{save();root=P();render();say("Programa vazio. Se apagou sem querer, toque em Desfazer.")});
+const OLD=["poo1","poo1","poo1","poo1","poo2","var1","dec1","est1","rep1","rep2","fun1","poo3","dec2","rep3","rep4","fun3","fun4","poo4","poo5","poo6"];
+function boot(d){try{const s=JSON.parse(localStorage.getItem("monte-py4")||"null");if(s&&Array.isArray(s.done))S={...S,...s};
+  else{const o=JSON.parse(localStorage.getItem("monte-py3")||"null");if(o&&Array.isArray(o.done)){S.xp=o.xp||0;S.com=o.com!==false;S.free=o.free||null;S.done=[...new Set(o.done.map(i=>OLD[i]).filter(Boolean))];S.cur=Math.max(0,L.findIndex(l=>!S.done.includes(l.id)))}}}catch(e){}
+ if(d&&d.S)S={...S,...d.S};S.done=S.done.filter(id=>L.some(l=>l.id===id));S.cvd=(S.cvd||[]).filter(id=>CV.some(l=>l.id===id));if(!(S.cv>=0&&S.cv<CV.length))S.cv=0;if(!(S.cur>=0&&S.cur<L.length))S.cur=0;if(S.tr&&!G[S.tr.g])S.tr=null;$("com").checked=S.com;
+ if(d&&d.root&&S.mode!=="P"){setMode(S.mode);root=d.root;uid=d.uid;render()}else setMode(S.mode)}
+window.__mp={CV,cmpTree,showType,checkType,nz,L,G,T,E,why,chain,all,plainCode,setRoot:r=>{root=r},getRoot:()=>root};
+window.claude?.hot?.snapshot?.(()=>({S,root,uid}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
+
+<script>
+if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body></html>
