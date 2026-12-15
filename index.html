@@ -237,7 +237,7 @@ pre{overflow-x:auto}
 <section class="band" style="background:var(--card)"><div class="wrap">
   <h2>Guia das peças: onde usar cada uma</h2>
   <p style="margin:0;color:var(--soft);max-width:70ch">Cada cartão diz onde a peça fica, o que cabe dentro dela e quando usar. Toque em “O que é?” para a explicação curta e um exemplo.</p>
-  <div class="guide" id="guide"></div>
+  <details class="gdet" id="gdet" open><summary>Ver o guia das peças</summary><div class="guide" id="guide"></div></details>
   <p class="foot">O Python até permite algumas coisas a mais, como classe dentro de classe. Este jogo segue o jeito que a maioria dos programadores escreve no dia a dia.</p>
 </div></section>
 
@@ -942,7 +942,8 @@ const ytq=l=>`https://www.youtube.com/results?search_query=${encodeURIComponent(
 /* ---------- motor do jogo ---------- */
 const cur=()=>S.mode==="C"?CV[S.cv]:S.mode==="T"&&S.tr?{...G[S.tr.g].b(S.tr.p),sk:G[S.tr.g].sk}:L[S.cur];
 function newTrain(){const pool=G.map((g,i)=>i).filter(i=>S.tf==="all"||G[i].sk===S.tf);const ps=pool.length?pool:G.map((g,i)=>i);let g,n=0;do{g=pick(ps);n++}while(S.tr&&ps.length>1&&g===S.tr.g&&n<20);S.tr={g,p:G[g].mk()}}
-function save(){hist.push(JSON.stringify({root,uid}));if(hist.length>60)hist.shift();$("undo").disabled=false}
+function save(){hist.push(JSON.stringify({root,uid}));if(hist.length>60)hist.shift();$("undo").disabled=false;syncUndo()}
+function syncUndo(){const u=document.querySelector(".undoM");if(u)u.disabled=$("undo").disabled}
 function say(html,kind){const m=$("msg");m.className="msg "+(kind||"");m.innerHTML=html}
 function boxHtml(n){
  if(n.t==="prog")return `<div class="box prog"><div class="hd"><span class="kind">Programa</span><span class="ln">arquivo.py</span></div><div class="kids">${n.ch.map(boxHtml).join("")}<button type="button" class="slot" data-to="0">+ colocar aqui</button></div></div>`;
@@ -960,10 +961,11 @@ function plainCode(tree){const o=[];const w=(n,d)=>{o.push("    ".repeat(d)+line
 function renderCode(){const o=codeLines(root,0,[]);$("code").innerHTML=o.length?o.join(""):'<div class="cl cm"># o programa está vazio: escolha uma peça</div>'}
 function marks(){document.querySelectorAll(".slot").forEach(s=>{s.classList.remove("can","cant");if(!sel)return;s.classList.add(why(sel,chain(+s.dataset.to))?"cant":"can")})}
 function persist(){if(S.mode==="F")S.free={root,uid};try{localStorage.setItem("monte-py4",JSON.stringify(S))}catch(e){}}
-function render(){$("board").innerHTML=boxHtml(root);renderCode();marks();persist()}
+function render(){syncUndo();$("board").innerHTML=boxHtml(root);renderCode();marks();persist()}
 function header(){
  $("xp").textContent=`${S.xp} XP`;$("streak").textContent=`${S.streak} seguidos`;renderProg();
  $("path").innerHTML=S.mode==="C"?CV.map((l,i)=>`${i===0||CV[i-1].mu!==l.mu?`<span class="lvl" style="--c:${CVC[l.mu-1]}">${CVM[l.mu-1]}</span>`:""}<button type="button" class="dot${S.cvd.includes(l.id)?" done":""}${i===S.cv?" cur":""}" data-c="${i}" aria-label="Aula ${l.a}: ${esc(l.t)}">${S.cvd.includes(l.id)?"✓":String(l.a).padStart(2,"0")}</button>`).join(""):L.map((l,i)=>`${i===0||L[i-1].m!==l.m?`<span class="lvl" style="--c:${M[l.m][1]}">${M[l.m][0]}</span>`:""}<button type="button" class="dot${S.done.includes(l.id)?" done":""}${i===S.cur?" cur":""}" data-l="${i}" aria-label="Lição ${i+1}: ${esc(l.t)}">${S.done.includes(l.id)?"✓":i+1}</button>`).join("");
+ {const pth=$("path"),cd=pth.querySelector(".dot.cur");if(cd)requestAnimationFrame(()=>{pth.scrollLeft=cd.offsetLeft-pth.clientWidth/2+cd.offsetWidth/2})}
  $("chips").innerHTML=[["all","Tudo misturado"],...SK.map(s=>[s.k,s.n])].map(([k,n])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${S.tf===k}">${esc(n)}</button>`).join("");
  if(S.mode==="P"||S.mode==="F")return;const l=cur();
  if(S.mode==="C"){const a=String(l.a).padStart(2,"0");$("lnum").textContent=`${CVM[l.mu-1].split(" · ")[0]} · Aula ${a} · ${S.cst?"Etapa 2 de 2: digitar":"Etapa 1 de 2: montar"}${S.cvd.includes(l.id)?" · concluída":""}`;$("barfill").style.width=`${S.cvd.length/CV.length*100}%`;
@@ -972,20 +974,23 @@ function header(){
  else{$("lnum").textContent=`${M[l.m][0]} · Lição ${S.cur+1} de ${L.length}${S.done.includes(l.id)?" · concluída":""}`;$("barfill").style.width=`${S.done.length/L.length*100}%`}
  $("ltitle").textContent=l.t;$("lctx").innerHTML=`<b>Tarefa:</b> ${esc(l.ctx)}`;$("ltext").innerHTML=l.d}
 function loadTask(keepBoard){$("type").hidden=true;$("app").hidden=S.mode==="P";sel=null;pre=null;pressed();hist=[];fails=0;$("undo").disabled=true;if(!keepBoard){uid=1;root=cur().s()}$("fb").hidden=true;header();render();say("Escolha uma peça, depois toque em “+ colocar aqui”. Toque no nome colorido de uma caixa (com o ?) para ver o que ela faz.","info")}
-function fbOk(title,paras,btn){const f=$("fb");f.hidden=false;f.className="fb ok";
+function fbOk(title,paras,btn){setTimeout(fbShow);const f=$("fb");f.hidden=false;f.className="fb ok";
  f.innerHTML=`<div><b class="h">${esc(title)}</b><p>${esc(paras[0])}</p>${paras[1]?`<span class="lb">No trabalho de verdade</span><p style="margin-top:2px">${esc(paras[1])}</p>`:""}</div><button class="btn go" id="next" type="button">${btn?esc(btn):S.mode==="T"?"Próximo exercício →":S.cur<L.length-1?"Continuar →":"Ver a régua"}</button>`;$("next").focus()}
-function fbNo(x){const e=E[x.k]||E.valor,f=$("fb");f.hidden=false;f.className="fb no";
+function fbShow(){if(MOB.matches)requestAnimationFrame(()=>$("fb").scrollIntoView({block:"nearest",behavior:"smooth"}))}
+function fbNo(x){setTimeout(fbShow);const e=E[x.k]||E.valor,f=$("fb");f.hidden=false;f.className="fb no";
  f.innerHTML=`<div><b class="h">Ainda não: ${esc(e.t.toLowerCase())}</b><dl><dt>O que aconteceu</dt><dd>${esc(x.o)}</dd><dt>Por quê</dt><dd>${esc(e.p)}</dd><dt>Como consertar</dt><dd>${esc(x.f)}</dd>${x.py?`<dt>Se você rodasse</dt><dd><pre>${esc(x.py)}</pre></dd>`:""}</dl></div>${fails>=2?`<div class="fa"><button class="btn" id="sol" type="button">Ver a resposta</button></div>`:""}`}
 function pressed(){document.querySelectorAll(".pc").forEach(p=>p.setAttribute("aria-pressed",String(!!sel&&p.dataset.t===sel&&(p.dataset.pre||null)===pre)))}
-function setMode(m){S.mode=m;[["L","tabL"],["C","tabC"],["T","tabT"],["F","tabF"],["P","tabP"]].forEach(([k,id])=>$(id).setAttribute("aria-selected",String(m===k)));
+function setMode(m){S.mode=m;document.body.dataset.mode=m;[["L","tabL"],["C","tabC"],["T","tabT"],["F","tabF"],["P","tabP"]].forEach(([k,id])=>$(id).setAttribute("aria-selected",String(m===k)));
  $("trail").hidden=m!=="L"&&m!=="C";$("type").hidden=true;$("lcard").hidden=m==="F"||m==="P";$("free").hidden=m!=="F";$("newx").hidden=m!=="T";$("chips").hidden=m!=="T";$("app").hidden=m==="P";$("prog").hidden=m!=="P";
  if(m==="L")loadTask();else if(m==="C"){if(!(S.cv>=0&&S.cv<CV.length))S.cv=0;loadTask();if(S.cst===1)showType()}else if(m==="T"){if(!S.tr||!G[S.tr.g])newTrain();loadTask()}
  else if(m==="F"){sel=null;pressed();hist=[];$("undo").disabled=true;if(S.free&&S.free.root){root=S.free.root;uid=S.free.uid}else{uid=1;root=P()}header();render();say("Modo livre: monte o que quiser. Toque no nome colorido de uma caixa para ver o que ela faz.","info")}
  else{header();persist()}}
+const MOB=matchMedia("(max-width:700px)");
 const groups=[...new Set(Object.values(T).map(t=>t.g))];
-$("pal").innerHTML=groups.map(g=>`<div class="t">${g}</div>`+Object.entries(T).filter(([,t])=>t.g===g).map(([k,t])=>`<button type="button" class="pc" data-t="${k}" aria-pressed="false" style="--c:${t.c}">${t.n}<code>${esc(t.code)}</code></button>`+(k==="met"?`<button type="button" class="pc" data-t="met" data-pre="__init__" aria-pressed="false" style="--c:${t.c}">Método __init__<code>def __init__(self, ...):</code></button>`:"")).join("")).join("");
+$("pal").innerHTML=`<button type="button" class="undoM" aria-label="Desfazer" disabled>↶</button>`+groups.map(g=>`<div class="t">${g}</div>`+Object.entries(T).filter(([,t])=>t.g===g).map(([k,t])=>`<button type="button" class="pc" data-t="${k}" aria-pressed="false" style="--c:${t.c}">${t.n}<code>${esc(t.code)}</code></button>`+(k==="met"?`<button type="button" class="pc" data-t="met" data-pre="__init__" aria-pressed="false" style="--c:${t.c}">Método __init__<code>def __init__(self, ...):</code></button>`:"")).join("")).join("");
+if(MOB.matches)$("gdet").open=false;
 $("guide").innerHTML=Object.values(T).map(t=>`<div class="rule" style="--c:${t.c}"><div class="rh"><b>${t.n}</b><code>${esc(t.code)}</code></div><dl><dt>Onde fica</dt><dd>${t.where}</dd><dt>O que cabe dentro</dt><dd>${t.inside}</dd><dt>Use quando</dt><dd>${t.when}</dd></dl><details><summary>O que é?</summary><p>${esc(t.more)}</p><pre>${esc(t.ex)}</pre></details></div>`).join("");
-$("pal").addEventListener("click",e=>{const b=e.target.closest(".pc");if(!b)return;const np=b.dataset.pre||null;if(sel===b.dataset.t&&pre===np){sel=null;pre=null}else{sel=b.dataset.t;pre=np}pressed();marks();
+$("pal").addEventListener("click",e=>{if(e.target.closest(".undoM")){$("undo").click();return}const b=e.target.closest(".pc");if(!b)return;const np=b.dataset.pre||null;if(sel===b.dataset.t&&pre===np){sel=null;pre=null}else{sel=b.dataset.t;pre=np}pressed();marks();
  say(sel?`<b>${pre?"Método "+pre:T[sel].n} na mão.</b> ${T[sel].where} Os espaços verdes mostram onde pode colocar.`:"Peça solta. Escolha outra quando quiser.")});
 $("board").addEventListener("click",e=>{
  const inf=e.target.closest("[data-info]");if(inf){const n=all(root).find(k=>k.id===+inf.dataset.info);if(n)say(`<b>${T[n.t].n}:</b> <code>${esc(lineText(n))}</code><br>${esc(explain(n))}<br><span style="color:var(--soft)">${esc(T[n.t].more)}</span>`,"info");return}
@@ -1001,7 +1006,7 @@ $("board").addEventListener("input",e=>{const i=e.target.closest("input[data-id]
  if(IDF.includes(i.dataset.k)){const c=v.replace(/[^A-Za-z0-9_]/g,"").replace(/^[0-9]+/,"");if(c!==v){i.value=c;v=c}}
  i.size=Math.max(3,v.length+1);const n=all(root).find(k=>k.id===+i.dataset.id);if(!n)return;n[i.dataset.k]=v;renderCode();persist()});
 $("board").addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;const n=all(root).find(k=>k.id===+i.dataset.id);if(n&&IDF.includes(i.dataset.k)&&!n[i.dataset.k]){n[i.dataset.k]="x";i.value="x"}if(n&&n.t==="cls")render()});
-$("undo").addEventListener("click",()=>{const s=hist.pop();if(!s)return;const o=JSON.parse(s);root=o.root;uid=o.uid;render();say("Voltei um passo.");$("undo").disabled=!hist.length});
+$("undo").addEventListener("click",()=>{const s=hist.pop();if(!s)return;const o=JSON.parse(s);root=o.root;uid=o.uid;render();say("Voltei um passo.");$("undo").disabled=!hist.length;syncUndo()});
 $("check").addEventListener("click",()=>{if(S.mode==="C"&&S.cst===1){checkType();return}const l=cur();let w;try{w=l.c?l.c():cmpTree(l)}catch(err){w=X("falta","Alguma peça do começo sumiu.","Toque em Recomeçar e tente de novo.")}
  if(w){if(typeof w==="string")w=X("valor",w,"Confira o pedido da tarefa.");fails++;S.streak=0;S.miss[l.sk]=(S.miss[l.sk]||0)+1;header();persist();fbNo(w);return}
  S.streak++;S.hit[l.sk]=(S.hit[l.sk]||0)+1;
@@ -1041,6 +1046,70 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 </script>
 </body></html>
 
+
+<style>
+.tab{flex:none}
+.gdet>summary{list-style:none;cursor:pointer;font:700 16px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;margin-top:12px;display:none}
+.gdet>summary::-webkit-details-marker{display:none}
+.undoM{display:none}
+@media(max-width:700px){
+ .band{padding-block:12px}
+ .top{flex-wrap:nowrap;gap:8px}
+ h1{font-size:clamp(17px,5.2vw,22px);white-space:nowrap;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+ .stats{flex:none}
+ .stats{flex-wrap:nowrap;gap:6px}
+ .stats .pill:nth-child(2){display:none}
+ .pill{font-size:14px;padding:4px 10px}
+ .jr{min-height:36px;padding:4px 10px;font-size:13px;gap:6px;border-width:1.5px}
+ .jr>span:first-child,.jr .mb{display:none}
+ .marks{font-size:11px}
+ .jr::before{content:"Júnior"}
+ .tabs{margin-top:10px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+ .tab{font-size:15px;padding:8px 11px}
+ .path,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 2px 10px;gap:8px;scroll-behavior:smooth}
+ .path::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+ .dot{width:38px;height:38px;font-size:14px}
+ .lvl{white-space:nowrap}
+ .chip{flex:none}
+ .lesson{margin-top:6px;padding:12px 14px;gap:8px;border-radius:14px}
+ .lesson .k{font-size:13px}
+ .lesson h2{font-size:20px;margin:2px 0 6px}
+ .ctx{font-size:14px!important;padding:6px 10px}
+ .lesson p{font-size:15.5px}
+ #lcard .bar{margin-top:8px;height:6px}
+ #lcard .acts{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1.5px solid var(--line);padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));flex-wrap:nowrap;justify-content:stretch;gap:6px}
+ #lcard .acts .btn{flex:1 1 0;padding:6px 4px;font-size:14px;min-height:44px;border-radius:12px}
+ #lcard .acts #check{flex:1.6 1 0}
+ .fb{padding:12px 14px;font-size:15px}.fb b.h{font-size:18px}
+ .app{margin-top:12px;gap:12px}
+ .msg{position:sticky;top:0;z-index:6;font-size:14px;line-height:1.4;padding:8px 12px;min-height:0;max-height:5.6em;overflow-y:auto;box-shadow:0 4px 10px -6px rgba(0,0,0,.25)}
+ .pal{position:fixed;top:auto;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom));z-index:19;background:var(--bg);border-top:1.5px solid var(--line);padding:8px 10px;gap:6px;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .pal::-webkit-scrollbar{display:none}
+ body[data-mode=F] .pal{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ .pc{flex:none;min-height:44px;padding:4px 10px;font-size:14px;justify-content:center;border-left-width:6px}
+ .pc code{display:none}
+ .pc[aria-pressed=true]{transform:translateY(-3px)}
+ .undoM{display:flex;flex:none;align-items:center;justify-content:center;width:44px;min-height:44px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:20px;cursor:pointer}
+ .undoM:disabled{opacity:.35}
+ #undo{display:none}
+ .board{gap:8px}
+ .box{padding:6px 8px 8px;gap:6px;border-radius:12px}
+ .box.leaf{padding:5px 6px}
+ .hd{gap:6px}
+ .kind{font-size:12px;padding:2px 7px}
+ .ln{font-size:14px}.ln input{font-size:16px;padding:2px 4px}
+ .x{width:32px;height:32px}
+ .slot{min-height:40px;font-size:13.5px}
+ .side h3{font-size:16px}
+ .code{font-size:13px;padding:12px;min-height:80px}
+ .tycode{font-size:14px;padding:12px;line-height:2.2}
+ .type p{font-size:15.5px}
+ body{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+ body[data-mode=P]{padding-bottom:0}
+ body[data-mode=P] #lcard .acts{display:none}
+ .gdet>summary{display:flex}
+}
+</style>
 <script>
 if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
